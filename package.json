@@ -1,0 +1,16 @@
+{
+  "name": "dg-solutions",
+  "private": true,
+  "description": "Sito e pannello richieste di DG Solutions. Istruzioni: CONSEGNA.md",
+  "scripts": {
+    "installa": "node strumenti/installa.mjs",
+    "prova": "node test/prova_convalida.mjs && node test/prova_api.mjs",
+    "prova:veloce": "node test/prova_convalida.mjs",
+    "avvia": "wrangler dev",
+    "pubblica": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "type": "module"
+}

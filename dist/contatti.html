@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Contatti di DG Solutions: scrivimi direttamente o racconta il tuo progetto con poche domande guidate.">
+<meta name="theme-color" content="#f3f6f7">
+<title>Contatti | DG Solutions</title>
+<link rel="icon" type="image/svg+xml" href="dg-solutions-mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contatti.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="shell top">
+<a href="index.html" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
+<button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+<nav id="site-nav" aria-label="Navigazione principale">
+<a href="index.html#edilizia">Edilizia</a>
+<a href="index.html#digitale">Digitale</a>
+<a href="index.html#metodo">Come lavoro</a>
+<a href="index.html#percorso">Il mio percorso</a>
+<a href="contatti.html" aria-current="page">Contatti</a>
+<a class="nav-project" href="contatti.html#progetto">Parlami del tuo progetto</a>
+</nav>
+<a class="button outline top-cta" href="contatti.html#progetto">Racconta la tua esigenza</a>
+</header>
+<main>
+<section class="shell hero contact-hero" aria-labelledby="titolo-contatti">
+<h1 id="titolo-contatti">Contatti</h1>
+<p>Scrivimi direttamente oppure racconta il tuo progetto con poche domande guidate: ti rispondo io.</p>
+<div class="contact-email">
+<p id="email-pending">La casella dedicata è in preparazione.</p>
+<a class="button outline" id="contact-email" hidden>Scrivimi via email</a>
+</div>
+</section>
+
+<section class="shell contact progetto" id="progetto" aria-labelledby="titolo-progetto">
+<div class="progetto-testa">
+<h2 id="titolo-progetto">Parlami del tuo progetto</h2>
+<p>Pochi passi: chi sei, cosa ti serve e quanto è urgente. Poi controlli il testo che si crea da solo e scegli come inviarlo.</p>
+</div>
+<form id="questionario" novalidate>
+<div class="avanzamento" aria-live="polite"><p id="passo-etichetta">Passo 1 di 4 · Chi sei</p><div class="barra-passi" aria-hidden="true"><span class="attivo"></span><span></span><span></span><span></span></div></div>
+
+<div class="passo" data-passo="1">
+<div class="campo-q"><label for="attivita">Che attività hai?</label>
+<select id="attivita" name="attivita" required><option value="">Seleziona</option><option>Impresa edile</option><option>Studio tecnico</option><option>Artigiano o officina</option><option>Negozio o commercio</option><option>Ristorazione, ospitalità o alimentari</option><option>Agricoltura o filiera ittica</option><option>Studio professionale o servizi</option><option>Associazione o ente</option><option>Altro</option></select></div>
+<fieldset><legend>Quante persone lavorano nella tua attività?</legend>
+<div class="opzioni">
+<label class="choice"><input type="radio" name="dimensione" value="Solo io"><span>Solo io</span></label>
+<label class="choice"><input type="radio" name="dimensione" value="2-5 persone"><span>2-5 persone</span></label>
+<label class="choice"><input type="radio" name="dimensione" value="6-20 persone"><span>6-20 persone</span></label>
+<label class="choice"><input type="radio" name="dimensione" value="Più di 20 persone"><span>Più di 20 persone</span></label>
+</div>
+</fieldset>
+<div class="campo-q"><label for="zona">In che comune si trova? <span class="optional">(facoltativo)</span></label>
+<input type="text" id="zona" name="zona" maxlength="80" autocomplete="address-level2" placeholder="Per esempio Sciacca"></div>
+<div class="passo-azioni"><button type="button" class="button primary" data-avanti>Avanti</button></div>
+</div>
+
+<div class="passo" data-passo="2" hidden>
+<div class="campo-q"><label for="area">Di cosa vuoi parlarmi?</label>
+<select id="area" name="area" required>
+<option value="">Seleziona</option>
+<option>Supporto operativo per l’edilizia</option>
+<option>Servizi digitali</option>
+<option>Altro o da definire</option>
+</select></div>
+
+<div class="blocco-area" data-area="Supporto operativo per l’edilizia" hidden>
+<fieldset><legend>Di cosa hai bisogno?</legend>
+<div class="opzioni">
+<label class="choice"><input type="checkbox" name="obiettivi" value="Gestire i lavori e i cantieri ogni giorno"><span>Gestire i lavori e i cantieri ogni giorno</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Documenti e pratiche"><span>Documenti e pratiche</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Contabilità dei lavori, computi e preventivi"><span>Contabilità dei lavori, computi e preventivi</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Disegno CAD, modelli 3D e render"><span>Disegno CAD, modelli 3D e render</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Vorrei capire da dove iniziare"><span>Vorrei capire da dove iniziare</span></label>
+</div>
+</fieldset>
+</div>
+<div class="blocco-area" data-area="Servizi digitali" hidden>
+<fieldset><legend>Di cosa hai bisogno?</legend>
+<div class="opzioni">
+<label class="choice"><input type="checkbox" name="obiettivi" value="Creare o aggiornare un sito web"><span>Creare o aggiornare un sito web</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="App o gestionale su misura"><span>App o gestionale su misura</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Gestire appuntamenti o prenotazioni"><span>Gestire appuntamenti o prenotazioni</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Organizzare ordini, scorte o consegne"><span>Organizzare ordini, scorte o consegne</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Seguire commesse o interventi"><span>Seguire commesse o interventi</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Organizzare documenti e pratiche"><span>Organizzare documenti e pratiche</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Collegare gli strumenti che uso già"><span>Collegare gli strumenti che uso già</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Automatizzare attività ripetitive"><span>Automatizzare attività ripetitive</span></label>
+<label class="choice"><input type="checkbox" name="obiettivi" value="Vorrei capire da dove iniziare"><span>Vorrei capire da dove iniziare</span></label>
+</div>
+</fieldset>
+<fieldset><legend>Chi userà lo strumento?</legend>
+<div class="opzioni">
+<label class="choice"><input type="radio" name="utenti" value="Solo io"><span>Solo io</span></label>
+<label class="choice"><input type="radio" name="utenti" value="Un gruppo di lavoro"><span>Un gruppo di lavoro</span></label>
+<label class="choice"><input type="radio" name="utenti" value="Più reparti, squadre o sedi"><span>Più reparti, squadre o sedi</span></label>
+<label class="choice"><input type="radio" name="utenti" value="Da definire"><span>Da definire</span></label>
+</div>
+</fieldset>
+</div>
+<div class="blocco-area" data-area="Altro o da definire" hidden>
+<fieldset><legend>Di cosa hai bisogno?</legend>
+<div class="opzioni">
+<label class="choice"><input type="checkbox" name="obiettivi" value="Vorrei capire da dove iniziare"><span>Vorrei capire da dove iniziare</span></label></div>
+</fieldset>
+</div>
+<div class="blocco-strumenti" hidden>
+<fieldset><legend>Cosa usi oggi per questo lavoro?</legend>
+<div class="opzioni">
+<label class="choice"><input type="checkbox" name="strumenti" value="Carta o appunti"><span>Carta o appunti</span></label>
+<label class="choice"><input type="checkbox" name="strumenti" value="Fogli di calcolo"><span>Fogli di calcolo</span></label>
+<label class="choice"><input type="checkbox" name="strumenti" value="Email o chat"><span>Email o chat</span></label>
+<label class="choice"><input type="checkbox" name="strumenti" value="Un gestionale o un’app"><span>Un gestionale o un’app</span></label>
+<label class="choice"><input type="checkbox" name="strumenti" value="Altro o da definire"><span>Altro o da definire</span></label>
+</div>
+</fieldset>
+</div>
+
+<div class="campo-q"><label for="esigenza">Qual è il passaggio che ti fa perdere più tempo?</label>
+<textarea id="esigenza" name="esigenza" rows="4" minlength="10" maxlength="2000" required placeholder="Per esempio: gli ordini arrivano da tre sedi e oggi li riuniamo a mano. Oppure: ricopio ogni settimana le misure dal cantiere al foglio di calcolo."></textarea></div>
+<div class="passo-azioni"><button type="button" class="button outline" data-indietro>Indietro</button><button type="button" class="button primary" data-avanti>Avanti</button></div>
+</div>
+
+<div class="passo" data-passo="3" hidden>
+<fieldset><legend>Quando ti serve?</legend>
+<div class="opzioni">
+<label class="choice"><input type="radio" name="urgenza" value="Il prima possibile"><span>Il prima possibile</span></label>
+<label class="choice"><input type="radio" name="urgenza" value="Entro un mese"><span>Entro un mese</span></label>
+<label class="choice"><input type="radio" name="urgenza" value="Nei prossimi mesi"><span>Nei prossimi mesi</span></label>
+<label class="choice"><input type="radio" name="urgenza" value="Sto solo valutando"><span>Sto solo valutando</span></label>
+</div>
+</fieldset>
+<div class="passo-azioni"><button type="button" class="button outline" data-indietro>Indietro</button><button type="submit" class="button primary">Rivedi le risposte</button></div>
+</div>
+
+<div class="passo" data-passo="4" hidden>
+<div class="campo-q"><label for="brief">Controlla e modifica il testo, se serve</label>
+<textarea id="brief" rows="11"></textarea></div>
+<div class="request-actions">
+<button type="button" class="button outline" id="draft-email">Apri la bozza email</button>
+<button type="button" class="button primary" id="choose-online">Invia la richiesta online</button>
+</div>
+<div class="passo-azioni"><button type="button" class="button outline" data-indietro>Indietro</button></div>
+</div>
+<p id="status" role="status" class="errore-passo"></p>
+</form>
+<form id="online-request" class="request-review" hidden>
+<h3>Invia la richiesta online</h3>
+<label for="reply-email">La tua email</label>
+<input type="email" name="email" id="reply-email" autocomplete="email" placeholder="nome@esempio.it" required maxlength="320">
+<div class="trap" aria-hidden="true"><label for="sito">Non compilare questo campo</label><input type="text" id="sito" name="sito" tabindex="-1" autocomplete="off"></div>
+<label class="choice consent"><input type="checkbox" id="consenso" name="consenso" required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento a essere ricontattato all’indirizzo indicato.</span></label>
+<button type="submit" class="button primary">Invia la richiesta</button>
+<p role="status" id="online-status"></p>
+</form>
+</section>
+</main>
+<footer class="shell">
+<a href="index.html" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
+<p class="legal">Danilo Galluzzo · <a href="privacy.html">Privacy e note legali</a> · <a href="accessibilita.html">Accessibilità</a></p>
+</footer>
+</body>
+</html>

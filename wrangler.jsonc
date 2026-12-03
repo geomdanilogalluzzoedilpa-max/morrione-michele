@@ -1,0 +1,23 @@
+// Configurazione di Cloudflare per DG Solutions (sito + server + pannello). Piano gratuito.
+// Si installa e si aggiorna con:  node strumenti/installa.mjs
+{
+  "name": "dg-solutions",
+  "main": "server/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Ogni giorno alle 06:00 UTC: cancellazione dei dati scaduti e promemoria
+  "triggers": { "crons": ["0 6 * * *"] },
+  "d1_databases": [
+    // L'ID lo scrive lo script di installazione
+    { "binding": "DB", "database_name": "dg-solutions", "database_id": "INSERISCI_ID_D1", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [
+    // Vecchio archivio delle richieste (solo per importarle in D1 una volta); l'ID lo scrive lo script
+    { "binding": "RICHIESTE", "id": "INSERISCI_ID_KV" }
+  ]
+}

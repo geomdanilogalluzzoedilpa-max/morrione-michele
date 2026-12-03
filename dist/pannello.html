@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#174c68">
+<title>Pannello | DG Solutions</title>
+<link rel="icon" type="image/svg+xml" href="dg-solutions-mark.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pannello.css">
+<script type="module" src="pannello/app.js"></script>
+</head>
+<body class="pannello">
+<div id="avvisi" aria-live="polite"></div>
+
+<main id="accesso" class="accesso" hidden>
+<form id="form-accesso" class="scheda">
+<a href="index.html" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
+<h1>Pannello</h1>
+<div class="campo"><label for="chiave">Chiave del pannello<input type="password" id="chiave" autocomplete="current-password" required></label></div>
+<label class="scelta"><input type="checkbox" id="ricorda"> Ricordami su questo dispositivo</label>
+<button type="submit" class="button primary">Entra</button>
+<p id="accesso-stato" role="status"></p>
+</form>
+</main>
+
+<div id="app" class="app" hidden>
+<header class="barra">
+<button type="button" class="button outline" id="apri-menu" aria-controls="menu" aria-expanded="false">Menu</button>
+<a href="#/" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
+<button type="button" class="button outline" id="esci">Esci</button>
+</header>
+<nav id="menu" class="menu" aria-label="Sezioni del pannello"></nav>
+<main id="vista" tabindex="-1"></main>
+</div>
+</body>
+</html>

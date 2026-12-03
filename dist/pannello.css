@@ -1,0 +1,95 @@
+/* Pannello di DG Solutions */
+.pannello { font-size: 1rem }
+.pannello h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.04em; margin-bottom: 12px }
+.pannello h2 { font-size: 1.2rem; letter-spacing: -.02em; margin-bottom: 10px }
+.pannello .piccolo, .pannello small { color: var(--muted); font-size: .9rem }
+.pannello small { display: block }
+
+#avvisi { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: grid; gap: 8px; max-width: min(92vw, 360px) }
+.avviso { padding: 12px 16px; border-radius: 8px; background: var(--ink); color: var(--white); box-shadow: 0 4px 16px #0003 }
+.avviso.errore { background: #8a1c1c }
+
+.accesso { display: grid; place-items: center; min-height: 100vh; padding: 16px }
+.accesso .scheda { width: min(100%, 26rem) }
+.accesso .brand { margin-bottom: 16px }
+
+.app { display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100vh }
+.barra { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--white) }
+#apri-menu { display: none }
+.menu { padding: 16px; border-right: 1px solid var(--line); background: var(--white); overflow-y: auto }
+.menu .gruppo + .gruppo { margin-top: 16px }
+.titolo-gruppo { margin: 0 0 4px 10px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.menu a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: .95rem }
+.menu a:hover { background: var(--paper) }
+.menu a[aria-current="page"] { background: var(--accent); color: var(--white) }
+.conta { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #b3261e; color: var(--white); font-size: .75rem; text-align: center }
+#vista { min-width: 0; padding: clamp(16px, 3vw, 36px); outline: none }
+#vista > * + * { margin-top: 16px }
+
+.scheda { padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--white) }
+.scheda > * + * { margin-top: 12px }
+.campo label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem }
+.campo small { margin-top: 2px }
+.campo input, .campo select, .campo textarea, .filtri input[type=search], .filtri select, .riga-campo input, .riga-campo textarea, .pannello select, .pannello input[type=text], .pannello input[type=email], .pannello input[type=number], .pannello input[type=date], .pannello input[type=datetime-local], .pannello input[type=password] {
+  width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; font-weight: 500; margin: 0 }
+.pannello textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font: inherit; resize: vertical }
+.griglia-campi { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px }
+.riga-campo { display: flex; gap: 8px; align-items: flex-start }
+.riga-campo > :first-child { flex: 1 }
+.scelta { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500 }
+.scelta input { width: 18px; height: 18px; accent-color: var(--accent) }
+.azioni { display: flex; flex-wrap: wrap; gap: 8px }
+.pannello .button { margin-top: 0; cursor: pointer }
+.pannello button.button.outline { font: inherit; font-size: .9rem; font-weight: 800 }
+.pericolo { color: #8a1c1c !important; border-color: #d9a8a4 }
+.button.pericolo.primary, dialog .button.pericolo { background: #8a1c1c; color: var(--white) !important; border-color: #8a1c1c }
+.link { border: 0; background: none; color: var(--accent); text-decoration: underline; padding: 0 4px; font: inherit; font-size: .9rem; cursor: pointer }
+
+.numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px }
+.numero { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white) }
+.numero b { font-size: 1.8rem; letter-spacing: -.04em }
+.numero small { font-size: .85rem }
+a.numero:hover { border-color: var(--accent) }
+.due-colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 16px }
+.barre { display: grid; gap: 8px }
+.barra-riga { display: grid; grid-template-columns: minmax(5rem, 38%) 1fr 2rem; align-items: center; gap: 8px; font-size: .9rem }
+.barra-riga .etichetta { overflow-wrap: anywhere }
+.asta { height: 12px; border-radius: 6px; background: var(--paper); overflow: hidden }
+.asta span { display: block; height: 100%; background: var(--accent) }
+
+.elenco { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px }
+.elenco li { padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted) }
+.elenco li:first-child { padding-top: 0; border-top: 0 }
+.elenco-num { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; color: var(--muted) }
+.vuoto { color: var(--muted) }
+dl { margin: 0 } dt { margin-top: 10px; font-weight: 800 } dd { margin: 2px 0 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere }
+
+.filtri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+.filtri input[type=search] { width: min(100%, 18rem) } .filtri select { width: auto }
+.tabella-scorri { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-size: .92rem }
+th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+td { overflow-wrap: anywhere }
+tr.non-letta td { font-weight: 800 }
+.nuova-etichetta { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #b3261e; color: var(--white); font-size: .72rem }
+.stato { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: #e5eef2; color: var(--accent); white-space: nowrap }
+.s-nuova { background: var(--accent); color: var(--white) } .s-cliente { background: #d9efdd; color: #1b5e2e } .s-persa, .s-chiusa { background: #eee; color: #555 }
+.allarme { color: #b3261e !important; font-weight: 800 } .attenzione { color: #9a5b00 !important; font-weight: 800 }
+.s-grande { font-size: 1.3rem; font-weight: 800 }
+
+.finestra { max-width: min(92vw, 28rem); padding: 20px; border: 0; border-radius: 12px; box-shadow: 0 8px 32px #0005 }
+.finestra::backdrop { background: #0007 }
+.finestra h3 { margin-bottom: 8px } .finestra .azioni { margin-top: 16px; justify-content: flex-end }
+details { border-top: 1px solid var(--line) } details summary { min-height: 44px }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr }
+  #apri-menu { display: inline-flex }
+  .menu { display: none; border-right: 0; border-bottom: 1px solid var(--line) }
+  .menu.aperto { display: block }
+}
+@media print {
+  .barra, .menu, #avvisi, .azioni, .filtri, button, .no-stampa { display: none !important }
+  .app { display: block } .scheda { border: 0; break-inside: avoid }
+}
