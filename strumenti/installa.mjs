@@ -1,4 +1,4 @@
-// Installazione guidata di DG Solutions su Cloudflare, in un colpo solo. Uso (dalla cartella dell'app):
+// Installazione guidata di Impresa Morrione Michele su Cloudflare, in un colpo solo. Uso (dalla cartella dell'app):
 //   node strumenti/installa.mjs               installa (o aggiorna) tutto
 //   node strumenti/installa.mjs --prova       mostra cosa farebbe, senza toccare niente
 //   node strumenti/installa.mjs --nuova-chiave   genera una nuova chiave del pannello
@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PROVA = process.argv.includes("--prova");
 const NUOVA = process.argv.includes("--nuova-chiave");
-const NOME_KV = "dg_richieste", NOME_DB = "dg-solutions";
+const NOME_DB = "morrione-michele";
 const FILE_CHIAVE = join(RADICE, "CHIAVE-PANNELLO.txt");
 const CONFIG = join(RADICE, "wrangler.jsonc");
 const UUID_DB = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
@@ -43,7 +43,7 @@ const chiaveCasuale = (lunghezza) => {
   return s;
 };
 
-console.log("Installazione di DG Solutions su Cloudflare" + (PROVA ? "  [PROVA: non cambia niente]" : ""));
+console.log("Installazione di Impresa Morrione Michele su Cloudflare" + (PROVA ? "  [PROVA: non cambia niente]" : ""));
 
 // 0. Programmi necessari e prova del server
 passo(0, "Controllo del computer");
@@ -67,7 +67,7 @@ if (!PROVA && (!chi.ok || /not authenticated|not logged in/i.test(chi.testo))) {
   if (!wrangler(["login"], { interattivo: true }).ok) fine("Accesso non riuscito. Riprova con: npx wrangler login");
 }
 
-// 2. Database (D1) e vecchio archivio (KV)
+// 2. Database (D1)
 passo(2, "Database delle richieste (D1)");
 let idDb = null;
 const info = wrangler(["d1", "info", NOME_DB, "--json"]);
@@ -81,39 +81,24 @@ else {
 }
 console.log("   Collegato (" + idDb + ").");
 
-passo(3, "Archivio precedente (KV, solo per importare le vecchie richieste)");
-let idKv = null;
-const elenco = wrangler(["kv", "namespace", "list"]);
-try {
-  const spazi = JSON.parse(elenco.testo.slice(elenco.testo.indexOf("[")));
-  const mio = spazi.find((s) => s.title === NOME_KV || s.title.endsWith("-" + NOME_KV));
-  if (mio) { idKv = mio.id; console.log("   Esiste già, lo riuso."); }
-} catch (e) { /* elenco non leggibile: si prova a crearlo */ }
-if (!idKv) {
-  const creato = wrangler(["kv", "namespace", "create", NOME_KV]);
-  const m = creato.testo.match(/"id"\s*:\s*"([0-9a-f]{32})"/i) || creato.testo.match(UUID);
-  if (!PROVA && !m) fine("Non riesco a creare l'archivio. Leggi il messaggio qui sopra.");
-  idKv = m ? (m[1] || m[0]) : "ID-DELL-ARCHIVIO";
-}
 if (!PROVA) {
   let configurazione = readFileSync(CONFIG, "utf8");
   configurazione = configurazione.replace(/("database_id"\s*:\s*)"[^"]*"/, `$1"${idDb}"`);
-  configurazione = configurazione.replace(/("binding"\s*:\s*"RICHIESTE"\s*,\s*"id"\s*:\s*)"[^"]*"/, `$1"${idKv}"`);
   writeFileSync(CONFIG, configurazione);
 }
-console.log("   Collegato (" + idKv + ").");
+console.log("   Collegato (" + idDb + ").");
 
-passo(4, "Tabelle del database");
+passo(3, "Tabelle del database");
 if (!wrangler(["d1", "migrations", "apply", NOME_DB, "--remote"]).ok) fine("Non riesco a preparare il database. Leggi il messaggio qui sopra.");
 
 // 5. Pubblicazione
-passo(5, "Pubblicazione del sito, del server e del pannello");
+passo(4, "Pubblicazione del sito, del server e del pannello");
 const pubblica = wrangler(["deploy"]);
 if (!pubblica.ok) fine("La pubblicazione non è riuscita. Leggi il messaggio qui sopra.");
-const indirizzo = (pubblica.testo.match(/https:\/\/[a-z0-9.-]+\.workers\.dev/i) || [])[0] || (PROVA ? "https://dg-solutions.TUONOME.workers.dev" : null);
+const indirizzo = (pubblica.testo.match(/https:\/\/[a-z0-9.-]+\.workers\.dev/i) || [])[0] || (PROVA ? "https://morrione-michele.TUONOME.workers.dev" : null);
 
 // 4. Chiave del pannello
-passo(6, "Chiave del pannello");
+passo(5, "Chiave del pannello");
 let chiave = null;
 if (existsSync(FILE_CHIAVE) && !NUOVA) {
   console.log("   Già impostata (file CHIAVE-PANNELLO.txt). Per cambiarla: --nuova-chiave");
@@ -121,18 +106,18 @@ if (existsSync(FILE_CHIAVE) && !NUOVA) {
 } else {
   chiave = chiaveCasuale(40);
   if (!wrangler(["secret", "put", "CHIAVE_PANNELLO"], { input: chiave + "\n" }).ok) {
-    fine("Non riesco a impostare la chiave. Puoi farlo a mano: Cloudflare → Workers → dg-solutions → Impostazioni → Variabili e segreti → CHIAVE_PANNELLO.");
+    fine("Non riesco a impostare la chiave. Puoi farlo a mano: Cloudflare → Workers → morrione-michele → Impostazioni → Variabili e segreti → CHIAVE_PANNELLO.");
   }
   if (!PROVA) {
-    writeFileSync(FILE_CHIAVE, `DG Solutions - chiave del pannello (${new Date().toISOString().slice(0, 10)})\nServe per entrare in /pannello. Tienila per te: non va in chat, per email né su GitHub.\n\nCHIAVE_PANNELLO = ${chiave}\n`);
+    writeFileSync(FILE_CHIAVE, `Impresa Morrione Michele - chiave del pannello (${new Date().toISOString().slice(0, 10)})\nServe per entrare in /pannello. Tienila per te: non va in chat, per email né su GitHub.\n\nCHIAVE_PANNELLO = ${chiave}\n`);
     console.log(`\n   ┌─ CHIAVE DEL PANNELLO ─────────────────────────────────────────────┐\n   │  ${chiave}  │\n   └───────────────────────────────────────────────────────────────────┘`);
     console.log("   Salvata nel file CHIAVE-PANNELLO.txt (non finisce su GitHub).");
   }
 }
 
 // 5. Controllo finale
-passo(7, "Controllo finale");
-if (!indirizzo) fine("Non ho trovato l'indirizzo pubblicato. Controllalo su Cloudflare → Workers → dg-solutions.");
+passo(6, "Controllo finale");
+if (!indirizzo) fine("Non ho trovato l'indirizzo pubblicato. Controllalo su Cloudflare → Workers → morrione-michele.");
 if (PROVA) console.log("   (prova) controllo di " + indirizzo + ": sito, pannello, chiave, database");
 else {
   console.log("   Attendo qualche secondo che Cloudflare sia pronto…");
@@ -152,4 +137,4 @@ else {
   if (ok.includes(false)) console.log("\n   Qualcosa non torna: aspetta un minuto e rilancia il comando. Se persiste, copia i messaggi qui sopra.");
 }
 
-console.log(`\n✓ Fatto.\n\n  Sito:      ${indirizzo}/\n  Pannello:  ${indirizzo}/pannello\n\nProssimo passo: entra nel pannello con la chiave (CHIAVE-PANNELLO.txt), attiva le notifiche, e se avevi richieste nel vecchio archivio: Impostazioni → Importa le richieste precedenti.\nPer aggiornare il sito dopo una modifica: node strumenti/installa.mjs`);
+console.log(`\n✓ Fatto.\n\n  Sito:      ${indirizzo}/\n  Pannello:  ${indirizzo}/pannello\n\nProssimo passo: entra nel pannello con la chiave (CHIAVE-PANNELLO.txt), attiva le notifiche.\nPer aggiornare il sito dopo una modifica: node strumenti/installa.mjs`);

@@ -1,7 +1,7 @@
-// Configurazione di Cloudflare per DG Solutions (sito + server + pannello). Piano gratuito.
+// Configurazione di Cloudflare per Impresa Morrione Michele (sito + server + pannello). Piano gratuito.
 // Si installa e si aggiorna con:  node strumenti/installa.mjs
 {
-  "name": "dg-solutions",
+  "name": "morrione-michele",
   "main": "server/worker.js",
   "compatibility_date": "2025-09-01",
   "assets": {
@@ -14,10 +14,6 @@
   "triggers": { "crons": ["0 6 * * *"] },
   "d1_databases": [
     // L'ID lo scrive lo script di installazione
-    { "binding": "DB", "database_name": "dg-solutions", "database_id": "INSERISCI_ID_D1", "migrations_dir": "migrations" }
-  ],
-  "kv_namespaces": [
-    // Vecchio archivio delle richieste (solo per importarle in D1 una volta); l'ID lo scrive lo script
-    { "binding": "RICHIESTE", "id": "INSERISCI_ID_KV" }
+    { "binding": "DB", "database_name": "morrione-michele", "database_id": "INSERISCI_ID_D1", "migrations_dir": "migrations" }
   ]
 }

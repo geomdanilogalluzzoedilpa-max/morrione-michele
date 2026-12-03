@@ -20,33 +20,6 @@ import * as visite from "./visite.js";
 export { convalida } from "./richieste.js";
 
 
-async function migraDaKv(env) {
-  const kv = env.RICHIESTE;
-  if (!kv) return { importate: 0, nota: "nessun vecchio archivio collegato" };
-  let cursore, importate = 0;
-  do {
-    const pagina = await kv.list({ prefix: "r:", cursor: cursore });
-    for (const k of pagina.keys) {
-      const r = await kv.get(k.name, "json");
-      if (!r?.email || !r?.ricevuta) continue;
-      const imp = await impostazioni(env.DB);
-      const stato = r.stato === "risposta_inviata" ? "contattata" : "nuova";
-      const versione = r.consenso?.informativa || "2026-11-30";
-      await env.DB.batch([
-        env.DB.prepare("INSERT OR IGNORE INTO richieste (id, ricevuta, email, area, obiettivi, utenti, strumenti, dettagli, riepilogo, stato, letta, aggiornata, scade) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-          .bind(r.id, r.ricevuta, r.email, r.area, JSON.stringify(r.obiettivi || []), r.utenti || "", JSON.stringify(r.strumenti || []), r.dettagli || "", r.riepilogo || "", stato, r.stato === "da_leggere" ? 0 : 1, ORA(), new Date(new Date(r.ricevuta).setUTCMonth(new Date(r.ricevuta).getUTCMonth() + imp.conservazione_mesi)).toISOString()),
-        env.DB.prepare("INSERT INTO consensi (tempo, email, tipo, esito, versione, impronta, testo, richiesta_id) VALUES (?,?,?,?,?,?,?,?)")
-          .bind(r.consenso?.data || r.ricevuta, r.email, "invio_richiesta", "accettato", versione, "importato", richieste.TESTO_CONSENSO, r.id)
-      ]);
-      await kv.delete(k.name);
-      importate++;
-    }
-    cursore = pagina.list_complete ? null : pagina.cursor;
-  } while (cursore);
-  await scriviLog(env.DB, "importazione", `Importate ${importate} richieste dal vecchio archivio`);
-  return { importate };
-}
-
 async function instrada(richiesta, env, ctx, parti) {
   const db = env.DB, metodo = richiesta.method, url = new URL(richiesta.url);
   const [tipo, id, azione, extra] = parti;
@@ -153,7 +126,6 @@ async function instrada(richiesta, env, ctx, parti) {
   }
   if (tipo === "backup" && leggi) return json(await backup.esporta(db));
   if (tipo === "ripristina" && metodo === "POST") return json(await backup.ripristina(db, await leggiJson(richiesta, 50 * 1024 * 1024)));
-  if (tipo === "migra-kv" && metodo === "POST") return json(await migraDaKv(env));
   if (tipo === "pulisci" && metodo === "POST") return json(await pulisci(db));
 
   throw new Errore("richiesta non prevista", 404);
