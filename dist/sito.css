@@ -1,0 +1,171 @@
+/* Impresa Edile Morrione Michele: aspetto del sito pubblico.
+   Colori presi dal logo: arancio mattone, nero, bianco. Nessun font o immagine esterni. */
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('fonts/archivo-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212 }
+
+:root {
+  --carta: #faf6f0;
+  --sabbia: #f1e7da;
+  --sabbia-scura: #e4d6c3;
+  --inchiostro: #1b1816;
+  --testo: #4a423b;
+  --linea: #e6dacb;
+  --mattone: #d0623e;
+  --mattone-scuro: #b24a28;
+  --notte: #26211e;
+  --bianco: #fff;
+  --raggio: 28px;
+  --ombra: 0 1px 2px rgba(38, 33, 30, .06), 0 18px 36px -22px rgba(38, 33, 30, .45);
+  --mattoni: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='52'%3E%3Cg fill='none' stroke='%23b24a28' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M0 1h88M0 27h88M44 1v26M0 27v26M88 27v26'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--carta); color: var(--testo); font: 1.0625rem/1.65 Archivo, system-ui, sans-serif }
+a { color: inherit; text-decoration: none }
+img { max-width: 100%; height: auto }
+:focus-visible { outline: 3px solid var(--mattone-scuro); outline-offset: 3px; border-radius: 6px }
+[hidden] { display: none !important }
+.contenitore { width: min(1180px, calc(100% - 64px)); margin-inline: auto }
+h1, h2, h3 { margin: 0; color: var(--inchiostro); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance }
+h1 { font-size: clamp(2.2rem, 4.7vw, 3.9rem); font-weight: 800; font-stretch: 108% }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 800; font-stretch: 108% }
+h3 { font-size: 1.22rem; font-weight: 700 }
+p { margin: 0 }
+.occhiello { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--mattone-scuro); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase }
+.occhiello::before { content: ""; width: 34px; height: 4px; border-radius: 4px; background: var(--mattone) }
+
+/* Intestazione */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(250, 246, 240, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea) }
+.top .contenitore { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px }
+.marchio { display: inline-flex; align-items: center }
+.marchio img { display: block; width: auto; height: 58px }
+nav { display: flex; align-items: center; gap: 6px clamp(14px, 2.4vw, 34px); font-size: .98rem; font-weight: 600; color: var(--inchiostro) }
+nav a:not(.bottone) { padding: 8px 2px; border-bottom: 2px solid transparent }
+nav a:not(.bottone):hover, nav a[aria-current="page"] { border-bottom-color: var(--mattone) }
+.menu-toggle { display: none }
+
+/* Pulsanti */
+.bottone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 11px 26px; border: 2px solid var(--mattone-scuro); border-radius: 999px; background: var(--mattone-scuro); color: var(--bianco); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s }
+.bottone:hover { background: #983c1e; border-color: #983c1e; transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(178, 74, 40, .8) }
+.bottone.chiaro { background: transparent; color: var(--inchiostro); border-color: var(--inchiostro) }
+.bottone.chiaro:hover { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--bianco); box-shadow: none }
+.bottone.su-scuro { background: var(--carta); color: var(--inchiostro); border-color: var(--carta) }
+.bottone.su-scuro:hover { background: var(--mattone); border-color: var(--mattone); color: var(--inchiostro) }
+nav .bottone { min-height: 44px; padding: 8px 20px; font-size: .95rem; color: var(--bianco) }
+
+/* Prima schermata */
+.apertura { padding-block: clamp(28px, 4.5vw, 56px) clamp(36px, 5vw, 64px) }
+.apertura .contenitore { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 5vw, 64px); border-radius: 44px; background: var(--sabbia) var(--mattoni); position: relative; overflow: hidden }
+.apertura .contenitore::after { content: ""; position: absolute; right: -90px; bottom: -110px; width: 360px; height: 360px; border-radius: 50%; background: var(--mattone); opacity: .13 }
+.apertura p.introduzione { margin-top: 22px; max-width: 46ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--testo) }
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
+.scena { position: relative; z-index: 1; display: grid; place-items: center; padding: clamp(18px, 3vw, 34px); border-radius: 34px; background: var(--carta); box-shadow: var(--ombra) }
+.scena img { display: block; width: 100%; aspect-ratio: 1145 / 350; object-fit: contain }
+.scena p { margin-top: 14px; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--testo); text-align: center }
+
+/* Punti di forza */
+.punti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: -6px }
+.punto { display: flex; gap: 16px; padding: 22px 24px; border-radius: 22px; background: var(--bianco); box-shadow: var(--ombra) }
+.punto svg, .carta-lavoro svg { flex: none; width: 46px; height: 46px; padding: 10px; border-radius: 16px; background: var(--sabbia); color: var(--mattone-scuro) }
+.punto h3 { font-size: 1.05rem }
+.punto p { margin-top: 4px; font-size: .95rem; line-height: 1.5 }
+
+/* Sezioni */
+.sezione { padding-block: clamp(48px, 7vw, 96px) }
+.sezione-testa { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: end; gap: 24px 48px; margin-bottom: clamp(26px, 4vw, 46px) }
+.sezione-testa p { max-width: 52ch }
+.lavori { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.lavori .carta-lavoro:last-child:nth-child(3n+1) { grid-column: 1 / -1 }
+.carta-lavoro { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: var(--raggio); background: var(--bianco); box-shadow: var(--ombra); transition: transform .2s }
+.carta-lavoro:hover { transform: translateY(-4px) }
+.carta-lavoro p { font-size: .98rem; line-height: 1.55 }
+.carta-lavoro ul { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .96rem; line-height: 1.45 }
+.carta-lavoro li { display: flex; gap: 10px }
+.carta-lavoro li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: .5em; border-radius: 2px; background: var(--mattone) }
+.vedi-tutte { margin-top: 28px }
+
+/* Fascia scura (lavori in quota) e fascia sabbia (supporto tecnico) */
+.fascia { margin-block: clamp(10px, 2vw, 24px) }
+.fascia .contenitore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(30px, 5vw, 64px); border-radius: 44px }
+.fascia.scura .contenitore { background: var(--notte); color: #e9ddd0 }
+.fascia.scura h2, .fascia.scura h3 { color: var(--carta) }
+.fascia.scura .occhiello { color: #f0a687 }
+.fascia.scura .occhiello::before { background: #f0a687 }
+.fascia.scura p { color: #e9ddd0 }
+.fascia.sabbia .contenitore { background: var(--sabbia) var(--mattoni) }
+.elenco-quota { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none }
+.elenco-quota li { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-radius: 20px; background: rgba(255, 255, 255, .07); font-weight: 600; color: var(--carta) }
+.elenco-quota li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--mattone) }
+.fascia p + p { margin-top: 14px }
+.fascia .bottone { margin-top: 24px }
+
+/* Invito finale */
+.invito { padding-block: clamp(40px, 6vw, 84px) }
+.invito .contenitore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding: clamp(28px, 4vw, 52px); border-radius: 36px; background: var(--mattone); color: var(--inchiostro) }
+.invito h2 { color: var(--inchiostro); max-width: 20ch }
+.invito p { margin-top: 8px; color: #2d211b; max-width: 50ch }
+.invito .bottone { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--bianco) }
+.invito .bottone:hover { background: #000; border-color: #000 }
+
+/* Pagine interne */
+.testata { padding-block: clamp(36px, 6vw, 80px) clamp(10px, 2vw, 24px) }
+.testata h1 { max-width: 18ch }
+.testata p { margin-top: 20px; max-width: 58ch; font-size: 1.15rem }
+.testo-pagina { display: grid; gap: 16px; max-width: 62ch }
+.due-colonne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start }
+
+/* Pagine di testo (privacy, accessibilità) */
+.pagina-legale { max-width: 50rem; padding-block: clamp(32px, 5vw, 64px) }
+.pagina-legale h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin-bottom: 8px }
+.pagina-legale h2 { margin-top: 36px; margin-bottom: 8px; font-size: 1.5rem }
+.pagina-legale h3 { margin-top: 18px; margin-bottom: 4px }
+.pagina-legale p, .pagina-legale ul { margin-block: 8px }
+.pagina-legale ul { padding-left: 1.2rem }
+.pagina-legale li { margin-bottom: 6px }
+.pagina-legale a, .legal a { text-decoration: underline; text-underline-offset: 3px }
+.aggiornato { font-size: .92rem }
+.avviso-sito { padding: 10px 20px; background: var(--mattone-scuro); color: var(--bianco); font-size: .94rem; font-weight: 700; text-align: center }
+
+/* Piè di pagina */
+.piede { margin-top: clamp(24px, 4vw, 48px); border-top: 1px solid var(--linea); background: var(--sabbia) }
+.piede .contenitore { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px 40px; padding-block: 30px }
+.piede .marchio img { height: 52px }
+.piede ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 26px; margin: 0; padding: 0; list-style: none; font-size: .95rem; font-weight: 600; color: var(--inchiostro) }
+.piede ul a:hover { text-decoration: underline; text-underline-offset: 4px }
+.piede-basso { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 18px; border-top: 1px solid var(--sabbia-scura); font-size: .88rem }
+.sviluppato { display: inline-flex; align-items: center; gap: 9px; color: var(--testo) }
+.sviluppato img { display: block; width: 22px; height: 22px }
+.sviluppato strong { color: var(--inchiostro) }
+.sviluppato:hover strong { text-decoration: underline; text-underline-offset: 3px }
+
+@media (max-width: 900px) {
+  .contenitore { width: calc(100% - 40px) }
+  .top .contenitore { flex-wrap: wrap; min-height: 70px; padding-block: 8px; gap: 8px }
+  .marchio img { height: 48px }
+  .top nav { flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 16px 12px; border-radius: 20px; background: var(--bianco); box-shadow: var(--ombra) }
+  nav a:not(.bottone) { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--linea) }
+  nav .bottone { margin-top: 10px }
+  .menu-ready .menu-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 2px solid var(--inchiostro); border-radius: 999px; background: transparent; color: var(--inchiostro); font: inherit; font-weight: 700; cursor: pointer }
+  .menu-icon { width: 16px; height: 12px; border-block: 2px solid; position: relative }
+  .menu-icon::after { content: ""; position: absolute; top: 3px; inset-inline: 0; border-top: 2px solid }
+  .menu-ready .menu-toggle[aria-expanded="false"] + nav { display: none }
+  .apertura .contenitore, .fascia .contenitore, .sezione-testa, .due-colonne { grid-template-columns: 1fr }
+  .punti, .lavori { grid-template-columns: 1fr }
+  .lavori .carta-lavoro:last-child:nth-child(3n+1) { grid-column: auto }
+  .piede .contenitore { grid-template-columns: 1fr }
+  .piede ul { justify-content: flex-start }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem }
+  .apertura .contenitore, .fascia .contenitore { border-radius: 30px }
+  .azioni .bottone { width: 100% }
+  .invito .bottone { width: 100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .carta-lavoro, .bottone { transition: none }
+}
+
+svg.ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.testata + .sezione { padding-top: 24px }
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }

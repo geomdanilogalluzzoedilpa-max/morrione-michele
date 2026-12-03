@@ -1,11 +1,11 @@
 {
   "name": "Morrione Michele · Pannello",
-  "short_name": "DG Pannello",
+  "short_name": "Pannello",
   "start_url": "/pannello",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f3f6f7",
-  "theme_color": "#174c68",
+  "background_color": "#faf6f0",
+  "theme_color": "#b24a28",
   "lang": "it",
   "icons": [
     {"src": "/icone/icona-192.png", "sizes": "192x192", "type": "image/png"},

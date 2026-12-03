@@ -50,5 +50,5 @@ export async function salvaManutenzione(db, corpo) {
 }
 
 // Durante la manutenzione restano raggiungibili solo il pannello, le API e i file che servono alla pagina di avviso
-const LIBERI = [/^\/api\//, /^\/pannello(\.html|\.css|\.js)?\/?$/, /^\/pannello\//, /^\/manutenzione(\.html|\.js)?$/, /^\/style\.css$/, /^\/fonts\//, /^\/dg-solutions-(mark|logo)\.svg$/, /^\/robots\.txt$/, /^\/sw\.js$/, /^\/manifest\.webmanifest$/, /^\/icone\//];
+const LIBERI = [/^\/api\//, /^\/pannello(\.html|\.css|\.js)?\/?$/, /^\/pannello\//, /^\/manutenzione(\.html|\.js)?$/, /^\/(style|sito)\.css$/, /^\/sito\.js$/, /^\/fonts\//, /^\/(logo|logo-intestazione|logo-completo|scena)\.webp$/, /^\/(favicon\.png|dg-marchio\.svg|icone-servizi\.svg)$/, /^\/icone\//, /^\/robots\.txt$/, /^\/sw\.js$/, /^\/manifest\.webmanifest$/, /^\/icone\//];
 export const percorsoLibero = (percorso) => LIBERI.some((r) => r.test(percorso));
