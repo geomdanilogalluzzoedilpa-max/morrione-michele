@@ -5,7 +5,7 @@ import { Errore, ORA, scriviConfig, leggiConfig, scriviLog } from "./util.js";
 const VERSIONE = 1;
 // Colonne ammesse per tabella: si ripristina solo ciò che il programma conosce
 const TABELLE = {
-  richieste: ["id", "ricevuta", "email", "area", "obiettivi", "utenti", "strumenti", "dettagli", "riepilogo", "extra", "stato", "letta", "prossimo_contatto", "primo_contatto", "aggiornata", "scade"],
+  richieste: ["id", "ricevuta", "nome", "cognome", "email", "telefono", "area", "obiettivi", "utenti", "strumenti", "dettagli", "riepilogo", "extra", "stato", "letta", "prossimo_contatto", "primo_contatto", "aggiornata", "scade"],
   note: ["id", "richiesta_id", "tempo", "testo"],
   storico: ["id", "richiesta_id", "tempo", "evento"],
   consensi: ["id", "tempo", "email", "tipo", "esito", "versione", "impronta", "testo", "richiesta_id"],

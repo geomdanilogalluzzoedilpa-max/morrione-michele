@@ -6,25 +6,19 @@ export const STATI = ["nuova", "in_valutazione", "contattata", "preventivo", "cl
 const MAX_AL_GIORNO = 100; // tetto contro lo spam
 const MAX_ELENCO = 500;
 
-export const AREE = ["Supporto operativo per l’edilizia", "Servizi digitali", "Altro o da definire"];
-const CAPIRE = "Vorrei capire da dove iniziare";
-// Bisogni scelti: ogni area ha le sue domande
-export const BISOGNI = {
-  "Supporto operativo per l’edilizia": ["Gestire i lavori e i cantieri ogni giorno", "Documenti e pratiche", "Contabilità dei lavori, computi e preventivi", "Disegno CAD, modelli 3D e render", CAPIRE],
-  "Servizi digitali": ["Creare o aggiornare un sito web", "App o gestionale su misura", "Gestire appuntamenti o prenotazioni", "Organizzare ordini, scorte o consegne", "Seguire commesse o interventi", "Organizzare documenti e pratiche", "Collegare gli strumenti che uso già", "Automatizzare attività ripetitive", CAPIRE],
-  "Altro o da definire": [CAPIRE]
-};
+// Le liste di risposte valide. HTML (dist/contatti.html) e script (dist/questionario.js) vanno aggiornati insieme.
+export const AREE = ["Sopralluogo", "Preventivo", "Informazioni"]; // che cosa chiede
+export const BISOGNI = ["Nuova costruzione", "Muratura", "Cemento armato e carpenteria", "Ristrutturazione", "Intonaci", "Pavimenti e rivestimenti", "Lavori in quota (cestello o ponteggio)", "Altro o da definire"];
 const RISPOSTE = {
-  utenti: ["Solo io", "Un gruppo di lavoro", "Più reparti, squadre o sedi", "Da definire"],
-  strumenti: ["Carta o appunti", "Fogli di calcolo", "Email o chat", "Un gestionale o un’app", "Altro o da definire"],
-  attivita: ["Impresa edile", "Studio tecnico", "Artigiano o officina", "Negozio o commercio", "Ristorazione, ospitalità o alimentari", "Agricoltura o filiera ittica", "Studio professionale o servizi", "Associazione o ente", "Altro"],
-  dimensione: ["Solo io", "2-5 persone", "6-20 persone", "Più di 20 persone"],
-  urgenza: ["Il prima possibile", "Entro un mese", "Nei prossimi mesi", "Sto solo valutando"]
+  immobile: ["Casa o appartamento", "Condominio", "Locale commerciale o ufficio", "Capannone o azienda", "Terreno o area da costruire", "Altro"],
+  quando: ["Appena possibile", "Entro un mese", "Entro 2-3 mesi", "Non ho fretta, sto valutando"]
 };
 export const OPZIONI = RISPOSTE;
 
-// Testo che il visitatore accetta: va tenuto uguale a quello mostrato nel modulo (index.html)
-export const TESTO_CONSENSO = "Ho letto l’informativa sulla privacy e acconsento a essere ricontattato all’indirizzo indicato.";
+// Testo che il visitatore accetta: va tenuto uguale a quello mostrato nel modulo (dist/contatti.html)
+export const TESTO_CONSENSO = "Ho letto l’informativa sulla privacy e acconsento a essere ricontattato ai recapiti indicati.";
+
+const TELEFONO = /^\+?[0-9][0-9 ()./-]{5,24}$/;
 
 const sceltePulite = (valore, ammesse) => {
   if (!Array.isArray(valore)) return null;
@@ -37,28 +31,31 @@ export function convalida(corpo) {
   if (!corpo || typeof corpo !== "object") return { errore: "richiesta non valida" };
   if (corpo.sito) return { errore: "richiesta non valida" }; // campo esca: lo vedono solo i programmi automatici
   if (corpo.consenso !== true) return { errore: "serve il consenso al trattamento dei dati" };
+  const nome = testoPulito(corpo.nome, 60), cognome = testoPulito(corpo.cognome, 60);
+  if (nome.length < 2) return { errore: "scrivi il tuo nome" };
   const email = testoPulito(corpo.email, 320).toLowerCase();
-  if (!EMAIL.test(email)) return { errore: "indirizzo email non valido" };
-  if (!AREE.includes(corpo.area)) return { errore: "area di interesse non valida" };
-  const obiettivi = sceltePulite(corpo.obiettivi, BISOGNI[corpo.area]);
-  const strumenti = sceltePulite(corpo.strumenti, RISPOSTE.strumenti);
-  if (!obiettivi || !strumenti) return { errore: "risposte non valide" };
-  const utenti = corpo.utenti === "" || corpo.utenti === undefined ? "" : corpo.utenti;
-  if (utenti && !RISPOSTE.utenti.includes(utenti)) return { errore: "risposte non valide" };
+  const telefono = testoPulito(corpo.telefono, 25);
+  if (!email && !telefono) return { errore: "lascia almeno un recapito: email o telefono" };
+  if (email && !EMAIL.test(email)) return { errore: "indirizzo email non valido" };
+  if (telefono && !TELEFONO.test(telefono)) return { errore: "numero di telefono non valido" };
+  if (!AREE.includes(corpo.area)) return { errore: "tipo di richiesta non valido" };
+  const obiettivi = sceltePulite(corpo.obiettivi, BISOGNI);
+  if (!obiettivi || !obiettivi.length) return { errore: "scegli almeno un tipo di lavoro" };
   const extra = {};
-  for (const campo of ["attivita", "dimensione", "urgenza"]) {
+  for (const campo of ["immobile", "quando"]) {
     const v = corpo[campo] === undefined || corpo[campo] === "" ? "" : corpo[campo];
     if (v && !RISPOSTE[campo].includes(v)) return { errore: "risposte non valide" };
     if (v) extra[campo] = v;
   }
-  for (const campo of ["attivita", "dimensione", "urgenza"]) if (!extra[campo]) return { errore: "completa tutti i passi del questionario" };
-  const zona = testoPulito(corpo.zona, 80);
-  if (zona) extra.zona = zona;
+  if (!extra.quando) return { errore: "indica entro quando ti serve il lavoro" };
+  const comune = testoPulito(corpo.comune, 80);
+  if (comune.length < 2) return { errore: "scrivi in che comune si trova il lavoro" };
+  extra.comune = comune;
   const dettagli = testoPulito(corpo.dettagli, 2000);
-  if (dettagli.length < 10) return { errore: "scrivi in poche parole cosa ti fa perdere più tempo" };
+  if (dettagli.length < 10) return { errore: "descrivi in poche parole il lavoro" };
   const riepilogo = testoPulito(corpo.riepilogo, 6000);
   if (!riepilogo) return { errore: "riepilogo mancante" };
-  return { dati: { email, area: corpo.area, obiettivi, utenti, strumenti, dettagli, riepilogo, extra } };
+  return { dati: { nome, cognome, email, telefono, area: corpo.area, obiettivi, dettagli, riepilogo, extra } };
 }
 
 async function bloccata(db, email) {
@@ -74,15 +71,15 @@ export async function ricevi(richiesta, env, { manutenzione, versioneInformativa
   const db = env.DB;
   const oggi = await db.prepare("SELECT COUNT(*) AS n FROM richieste WHERE ricevuta >= ?").bind(OGGI()).first();
   if (oggi.n >= MAX_AL_GIORNO) throw new Errore("troppe richieste oggi: scrivimi via email", 429);
-  if (await bloccata(db, dati.email)) return json({ ok: true }); // a chi è bloccato si risponde come se fosse andata bene
+  if (dati.email && await bloccata(db, dati.email)) return json({ ok: true }); // a chi è bloccato si risponde come se fosse andata bene
   const imp = await impostazioni(db);
   const id = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
   const ora = ORA();
   await db.batch([
-    db.prepare("INSERT INTO richieste (id, ricevuta, email, area, obiettivi, utenti, strumenti, dettagli, riepilogo, extra, aggiornata, scade) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(id, ora, dati.email, dati.area, JSON.stringify(dati.obiettivi), dati.utenti, JSON.stringify(dati.strumenti), dati.dettagli, dati.riepilogo, JSON.stringify(dati.extra), ora, aggiungiMesi(ora, imp.conservazione_mesi)),
+    db.prepare("INSERT INTO richieste (id, ricevuta, nome, cognome, email, telefono, area, obiettivi, dettagli, riepilogo, extra, aggiornata, scade) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(id, ora, dati.nome, dati.cognome, dati.email, dati.telefono, dati.area, JSON.stringify(dati.obiettivi), dati.dettagli, dati.riepilogo, JSON.stringify(dati.extra), ora, aggiungiMesi(ora, imp.conservazione_mesi)),
     db.prepare("INSERT INTO consensi (tempo, email, tipo, esito, versione, impronta, testo, richiesta_id) VALUES (?,?,?,?,?,?,?,?)")
-      .bind(ora, dati.email, "invio_richiesta", "accettato", versioneInformativa, await impronta(TESTO_CONSENSO + "|" + versioneInformativa), TESTO_CONSENSO, id),
+      .bind(ora, dati.email || dati.telefono, "invio_richiesta", "accettato", versioneInformativa, await impronta(TESTO_CONSENSO + "|" + versioneInformativa), TESTO_CONSENSO, id),
     db.prepare("INSERT INTO storico (richiesta_id, tempo, evento) VALUES (?,?,?)").bind(id, ora, "Richiesta ricevuta")
   ]);
   if (notifica) await notifica(dati.area);
@@ -90,7 +87,7 @@ export async function ricevi(richiesta, env, { manutenzione, versioneInformativa
 }
 
 // ---------- Pannello ----------
-const aRiga = (r) => r && ({ ...r, obiettivi: JSON.parse(r.obiettivi), strumenti: JSON.parse(r.strumenti), extra: JSON.parse(r.extra || "{}"), letta: Boolean(r.letta) });
+const aRiga = (r) => r && ({ ...r, obiettivi: JSON.parse(r.obiettivi), strumenti: JSON.parse(r.strumenti || "[]"), extra: JSON.parse(r.extra || "{}"), letta: Boolean(r.letta) });
 
 export async function elenco(db, url) {
   const q = url.searchParams, dove = [], valori = [];
@@ -102,7 +99,7 @@ export async function elenco(db, url) {
   if (q.get("richiamo") === "1") { dove.push("prossimo_contatto IS NOT NULL AND prossimo_contatto <= ?"); valori.push(OGGI()); }
   if (q.get("q")) {
     const t = `%${q.get("q").replace(/[%_]/g, "").slice(0, 80)}%`;
-    dove.push("(email LIKE ? OR dettagli LIKE ? OR riepilogo LIKE ?)"); valori.push(t, t, t);
+    dove.push("(nome LIKE ? OR cognome LIKE ? OR email LIKE ? OR telefono LIKE ? OR dettagli LIKE ? OR riepilogo LIKE ?)"); valori.push(t, t, t, t, t, t);
   }
   const sql = `SELECT * FROM richieste ${dove.length ? "WHERE " + dove.join(" AND ") : ""} ORDER BY ricevuta DESC LIMIT ${MAX_ELENCO}`;
   return { richieste: (await db.prepare(sql).bind(...valori).all()).results.map(aRiga) };
@@ -190,8 +187,8 @@ export async function riepilogo(db) {
     db.prepare("SELECT stato, COUNT(*) AS n FROM richieste GROUP BY stato").all(),
     db.prepare("SELECT substr(ricevuta,1,7) AS mese, COUNT(*) AS n FROM richieste GROUP BY mese ORDER BY mese DESC LIMIT 12").all(),
     db.prepare("SELECT area, COUNT(*) AS n FROM richieste GROUP BY area").all(),
-    db.prepare("SELECT id, email, area, ricevuta FROM richieste WHERE stato = 'nuova' AND ricevuta < ? ORDER BY ricevuta LIMIT 10").bind(aggiungiGiorni(oggi, -(await impostazioni(db)).giorni_richiesta_ferma) + "T23:59:59Z").all(),
-    db.prepare("SELECT id, email, area, prossimo_contatto FROM richieste WHERE prossimo_contatto IS NOT NULL AND prossimo_contatto <= ? AND stato NOT IN ('cliente','chiusa','persa') ORDER BY prossimo_contatto LIMIT 20").bind(oggi).all(),
+    db.prepare("SELECT id, nome, cognome, email, telefono, area, ricevuta FROM richieste WHERE stato = 'nuova' AND ricevuta < ? ORDER BY ricevuta LIMIT 10").bind(aggiungiGiorni(oggi, -(await impostazioni(db)).giorni_richiesta_ferma) + "T23:59:59Z").all(),
+    db.prepare("SELECT id, nome, cognome, email, telefono, area, prossimo_contatto FROM richieste WHERE prossimo_contatto IS NOT NULL AND prossimo_contatto <= ? AND stato NOT IN ('cliente','chiusa','persa') ORDER BY prossimo_contatto LIMIT 20").bind(oggi).all(),
     db.prepare("SELECT AVG((julianday(primo_contatto) - julianday(ricevuta)) * 24) AS ore FROM richieste WHERE primo_contatto IS NOT NULL AND ricevuta >= ?").bind(trentaGiorniFa).first(),
     db.prepare("SELECT COUNT(*) AS n FROM richieste WHERE ricevuta >= ?").bind(oggi).first(),
     db.prepare("SELECT id, email, diritto, scadenza FROM interessati WHERE stato = 'aperta' ORDER BY scadenza LIMIT 10").all(),

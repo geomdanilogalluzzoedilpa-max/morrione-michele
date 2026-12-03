@@ -16,6 +16,7 @@ import * as manutenzione from "./manutenzione.js";
 import * as notifiche from "./notifiche.js";
 import { pulisci, promemoria } from "./conservazione.js";
 import * as visite from "./visite.js";
+import * as impresa from "./impresa.js";
 
 export { convalida } from "./richieste.js";
 
@@ -27,6 +28,7 @@ async function instrada(richiesta, env, ctx, parti) {
 
   // ---- pubblico ----
   if (tipo === "stato" && metodo === "GET") return json(await manutenzione.statoPubblico(db), 200, { "Cache-Control": "public, max-age=30" });
+  if (tipo === "contatti" && metodo === "GET") return json(await impresa.pubblici(db), 200, { "Cache-Control": "public, max-age=30" });
   if (tipo === "richieste" && parti.length === 1 && metodo === "POST") {
     const stato = await manutenzione.statoPubblico(db);
     return richieste.ricevi(richiesta, env, {
@@ -104,6 +106,10 @@ async function instrada(richiesta, env, ctx, parti) {
     if (id === "dispositivi" && azione && metodo === "DELETE") { await notifiche.togliDispositivo(db, azione); return json({ ok: true }); }
   }
 
+  if (tipo === "impresa") {
+    if (leggi) return json({ impresa: await impresa.leggi(db) });
+    if (metodo === "PUT") { const dati = await impresa.salva(db, await leggiJson(richiesta)); await azioneLog("impostazioni", "Dati dell'impresa aggiornati"); return json({ impresa: dati }); }
+  }
   if (tipo === "impostazioni") {
     if (leggi) return json({ impostazioni: await impostazioni(db) });
     if (metodo === "PUT") {

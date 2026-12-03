@@ -92,13 +92,13 @@ export async function chiudiInteressato(db, id, corpo) {
 
 const emailDa = (url) => {
   const e = (url.searchParams.get("email") || "").trim().toLowerCase();
-  if (!e) throw new Errore("manca l'email", 400);
+  if (!e) throw new Errore("manca l'email o il telefono", 400);
   return e;
 };
 // Accesso e portabilità: tutto ciò che il sistema sa su un indirizzo
 export async function datiDiUnaEmail(db, url) {
   const email = emailDa(url);
-  const richieste = (await db.prepare("SELECT * FROM richieste WHERE email = ? ORDER BY ricevuta").bind(email).all()).results;
+  const richieste = (await db.prepare("SELECT * FROM richieste WHERE email = ? OR telefono = ? ORDER BY ricevuta").bind(email, email).all()).results;
   const ids = richieste.map((r) => r.id);
   const note = ids.length ? (await db.prepare(`SELECT * FROM note WHERE richiesta_id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all()).results : [];
   const consensi = (await db.prepare("SELECT * FROM consensi WHERE email = ? ORDER BY id").bind(email).all()).results;
@@ -108,7 +108,7 @@ export async function datiDiUnaEmail(db, url) {
 // Cancellazione: via richieste, note e storico; nel registro dei consensi l'indirizzo diventa un'impronta (la prova resta, la persona no)
 export async function cancellaDatiDiUnaEmail(db, url) {
   const email = emailDa(url);
-  const ids = (await db.prepare("SELECT id FROM richieste WHERE email = ?").bind(email).all()).results.map((r) => r.id);
+  const ids = (await db.prepare("SELECT id FROM richieste WHERE email = ? OR telefono = ?").bind(email, email).all()).results.map((r) => r.id);
   await eliminaRichieste(db, ids);
   const anonimo = "cancellato-" + (await impronta(email)).slice(0, 12);
   const c = await db.prepare("UPDATE consensi SET email = ? WHERE email = ?").bind(anonimo, email).run();

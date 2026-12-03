@@ -5,7 +5,7 @@ const SEZIONI = [
   ['Lavoro', [['', 'Home', 'home'], ['richieste', 'Richieste', 'richieste']]],
   ['Privacy e registri', [['consensi', 'Consensi', 'consensi'], ['violazioni', 'Violazioni dei dati', 'violazioni'], ['diritti', 'Diritti degli interessati', 'diritti'], ['trattamenti', 'Trattamenti', 'trattamenti'], ['azioni', 'Registro delle azioni', 'azioni']]],
   ['Sito', [['visite', 'Visite', 'visite'], ['manutenzione', 'Manutenzione', 'manutenzione']]],
-  ['Pannello', [['notifiche', 'Notifiche', 'notifiche'], ['impostazioni', 'Impostazioni', 'impostazioni'], ['guida', 'Guida', 'guida']]]
+  ['Pannello', [['impresa', 'Dati dell’impresa', 'impresa'], ['notifiche', 'Notifiche', 'notifiche'], ['impostazioni', 'Impostazioni', 'impostazioni'], ['guida', 'Guida', 'guida']]]
 ];
 const vista = document.querySelector('#vista');
 let contatori = {richieste: 0, violazioni: 0, diritti: 0};
@@ -49,7 +49,7 @@ async function disegna() {
   document.querySelector('#menu').classList.remove('aperto');
   document.querySelector('#apri-menu').setAttribute('aria-expanded', 'false');
   const {pagina, id} = percorso();
-  const moduli = {'': 'home', richieste: 'richieste', consensi: 'consensi', violazioni: 'violazioni', diritti: 'diritti', trattamenti: 'trattamenti', azioni: 'azioni', visite: 'visite', manutenzione: 'manutenzione', notifiche: 'notifiche', impostazioni: 'impostazioni', guida: 'guida'};
+  const moduli = {'': 'home', richieste: 'richieste', consensi: 'consensi', violazioni: 'violazioni', diritti: 'diritti', trattamenti: 'trattamenti', azioni: 'azioni', visite: 'visite', manutenzione: 'manutenzione', notifiche: 'notifiche', impresa: 'impresa', impostazioni: 'impostazioni', guida: 'guida'};
   if (!(pagina in moduli)) return riempi(vista, h('section', {class: 'scheda'}, h('h1', {}, 'Pagina non trovata'), h('a', {href: '#/'}, 'Torna alla home')));
   riempi(vista, h('p', {class: 'vuoto'}, 'Caricamento…'));
   try {

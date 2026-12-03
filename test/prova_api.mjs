@@ -22,7 +22,7 @@ const chiama = async (metodo, percorso, corpo, chiave = CHIAVE) => {
   let json = null; try { json = JSON.parse(testo); } catch (e) { /* non json */ }
   return { stato: r.status, json, testo };
 };
-const valida = { email: 'Cliente@Example.com', consenso: true, sito: '', area: 'Servizi digitali', attivita: 'Impresa edile', dimensione: '2-5 persone', zona: 'Sciacca', urgenza: 'Entro un mese', obiettivi: ['Seguire commesse o interventi'], utenti: 'Un gruppo di lavoro', strumenti: ['Fogli di calcolo'], dettagli: 'Ricopio le misure ogni settimana', riepilogo: 'DG Solutions – Il mio progetto' };
+const valida = { nome: 'Maria', cognome: '', email: 'Cliente@Example.com', telefono: '', consenso: true, sito: '', area: 'Sopralluogo', obiettivi: ['Ristrutturazione', 'Intonaci'], immobile: 'Casa o appartamento', comune: 'Sciacca', quando: 'Entro un mese', dettagli: 'Rifare il bagno e intonacare due stanze', riepilogo: 'Richiesta di sopralluogo' };
 
 try {
   // invio pubblico e controlli
@@ -30,10 +30,22 @@ try {
   assert.equal((await chiama('POST', '/api/richieste', { ...valida, consenso: false }, null)).stato, 400);
   assert.equal((await chiama('POST', '/api/richieste', { ...valida, sito: 'x' }, null)).stato, 400);
   assert.equal((await chiama('POST', '/api/richieste', { ...valida, area: 'boh' }, null)).stato, 400);
-  assert.equal((await chiama('POST', '/api/richieste', { ...valida, urgenza: 'boh' }, null)).stato, 400);
-  assert.equal((await chiama('POST', '/api/richieste', { ...valida, attivita: '' }, null)).stato, 400);
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, quando: 'boh' }, null)).stato, 400);
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, nome: '' }, null)).stato, 400);
   assert.equal((await chiama('POST', '/api/richieste', { ...valida, dettagli: 'corto' }, null)).stato, 400);
-  assert.equal((await chiama('POST', '/api/richieste', { ...valida, area: 'Supporto operativo per l’edilizia' }, null)).stato, 400, 'un bisogno digitale non vale per l’edilizia');
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, email: '', telefono: '' }, null)).stato, 400, 'serve email o telefono');
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, email: '', telefono: '333 123 4567', nome: 'Luca', cognome: 'Rossi', dettagli: 'Costruire un muro di confine' }, null)).stato, 200, 'basta il telefono');
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, telefono: 'abc' }, null)).stato, 400, 'telefono non valido');
+  assert.equal((await chiama('POST', '/api/richieste', { ...valida, obiettivi: [] }, null)).stato, 400, 'serve almeno un lavoro');
+
+  // dati dell'impresa: pubblici in lettura, il pannello li scrive
+  assert.deepEqual((await chiama('GET', '/api/contatti', undefined, null)).json, { email: '', pec: '', telefono: '', whatsapp: '', indirizzo: '' });
+  assert.equal((await chiama('PUT', '/api/impresa', {}, null)).stato, 401);
+  assert.equal((await chiama('PUT', '/api/impresa', { email: 'no' })).stato, 400);
+  assert.equal((await chiama('PUT', '/api/impresa', { whatsapp: 'abc' })).stato, 400);
+  assert.equal((await chiama('PUT', '/api/impresa', { email: 'Info@Esempio.it', telefono: '333 123 4567', whatsapp: '333 123 4567' })).stato, 200);
+  const pubblici = (await chiama('GET', '/api/contatti', undefined, null)).json;
+  assert.equal(pubblici.email, 'info@esempio.it'); assert.equal(pubblici.whatsapp, '393331234567');
 
   // il pannello vuole la chiave
   assert.equal((await chiama('GET', '/api/richieste', undefined, null)).stato, 401);
@@ -42,11 +54,13 @@ try {
 
   // lista, dettaglio, stato, note, richiamo
   let { json: l } = await chiama('GET', '/api/richieste');
-  assert.equal(l.richieste.length, 1);
-  assert.equal(l.richieste[0].email, 'cliente@example.com');
-  assert.deepEqual(l.richieste[0].extra, { attivita: 'Impresa edile', dimensione: '2-5 persone', urgenza: 'Entro un mese', zona: 'Sciacca' });
-  assert.equal(l.richieste[0].letta, false);
-  const id = l.richieste[0].id;
+  assert.equal(l.richieste.length, 2);
+  const maria = l.richieste.find(r => r.nome === 'Maria');
+  assert.equal(maria.email, 'cliente@example.com');
+  assert.deepEqual(maria.extra, { immobile: 'Casa o appartamento', quando: 'Entro un mese', comune: 'Sciacca' });
+  assert.equal(l.richieste.find(r => r.telefono === '333 123 4567').email, '');
+  assert.equal(maria.letta, false);
+  const id = maria.id;
   let d = (await chiama('GET', '/api/richieste/' + id)).json;
   assert.equal(d.richiesta.letta, true);
   assert.equal((await chiama('PATCH', '/api/richieste/' + id, { stato: 'boh' })).stato, 400);
@@ -56,17 +70,18 @@ try {
   assert.equal(d.richiesta.stato, 'contattata');
   assert.equal(d.note.length, 1);
   assert.ok(d.storico.some(s => s.evento.includes('Nuova') || s.evento.includes('Stato')));
-  assert.equal((await chiama('GET', '/api/richieste?q=Ricopio')).json.richieste.length, 1);
+  assert.equal((await chiama('GET', '/api/richieste?q=bagno')).json.richieste.length, 1);
+  assert.equal((await chiama('GET', '/api/richieste?q=123')).json.richieste.length, 1, 'ricerca per telefono');
   assert.equal((await chiama('GET', '/api/richieste?stato=persa')).json.richieste.length, 0);
   assert.equal((await chiama('GET', '/api/richieste?richiamo=1')).json.richieste.length, 1);
   const riep = (await chiama('GET', '/api/riepilogo')).json;
-  assert.equal(riep.totale, 1);
+  assert.equal(riep.totale, 2);
   assert.equal(riep.richiami.length, 1);
-  assert.equal(riep.limite_giornaliero.usate, 1);
+  assert.equal(riep.limite_giornaliero.usate, 2);
 
   // registro dei consensi
   const cons = (await chiama('GET', '/api/consensi')).json.consensi;
-  assert.equal(cons.length, 1);
+  assert.equal(cons.length, 2);
   assert.equal(cons[0].esito, 'accettato');
   assert.equal(cons[0].versione, '2026-11-30');
   assert.equal(cons[0].impronta.length, 64);
@@ -91,9 +106,13 @@ try {
   assert.equal(esp.richieste.length, 1); assert.equal(esp.consensi.length, 1);
   const canc = (await chiama('DELETE', '/api/interessati/dati?email=cliente@example.com')).json;
   assert.equal(canc.richieste_cancellate, 1);
+  assert.equal((await chiama('GET', '/api/richieste')).json.richieste.length, 1, 'resta solo la richiesta con il telefono');
+  const tel = encodeURIComponent('333 123 4567');
+  assert.equal((await chiama('GET', '/api/interessati/dati?email=' + tel)).json.richieste.length, 1, 'si trova anche per telefono');
+  assert.equal((await chiama('DELETE', '/api/interessati/dati?email=' + tel)).json.richieste_cancellate, 1);
   assert.equal((await chiama('GET', '/api/richieste')).json.richieste.length, 0);
   const dopoCanc = (await chiama('GET', '/api/consensi')).json.consensi;
-  assert.equal(dopoCanc.length, 1);
+  assert.equal(dopoCanc.length, 2);
   assert.ok(dopoCanc[0].email.startsWith('cancellato-'));
   assert.equal((await chiama('PATCH', '/api/interessati/' + tutti[0].id, { stato: 'evasa', esito: 'Dati cancellati' })).stato, 200);
 
