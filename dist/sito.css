@@ -104,7 +104,8 @@ nav .bottone { min-height: 44px; padding: 8px 20px; font-size: .95rem; color: va
 .testata p { margin-top: 24px; max-width: 56ch; font-size: 1.18rem }
 
 /* Pagine di testo (privacy, accessibilità) */
-.pagina-legale { max-width: 50rem; padding-block: clamp(32px, 5vw, 64px) }
+.pagina-legale { padding-block: clamp(32px, 5vw, 72px) }
+.pagina-legale > * { max-width: 50rem }
 .pagina-legale h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin-bottom: 8px }
 .pagina-legale h2 { margin-top: 36px; margin-bottom: 8px; font-size: 1.5rem }
 .pagina-legale h3 { margin-top: 18px; margin-bottom: 4px }

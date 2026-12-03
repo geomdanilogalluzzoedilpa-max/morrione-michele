@@ -83,7 +83,7 @@ try {
   const cons = (await chiama('GET', '/api/consensi')).json.consensi;
   assert.equal(cons.length, 2);
   assert.equal(cons[0].esito, 'accettato');
-  assert.equal(cons[0].versione, '2026-11-30');
+  assert.equal(cons[0].versione, '2026-12-03');
   assert.equal(cons[0].impronta.length, 64);
   const v = (await chiama('POST', '/api/informativa', { nota: 'Aggiunta sezione' })).json.versioni;
   assert.equal(v.length, 2);

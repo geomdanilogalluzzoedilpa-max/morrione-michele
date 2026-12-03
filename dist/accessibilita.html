@@ -3,47 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Dichiarazione di accessibilità del sito DG Solutions.">
-<meta name="theme-color" content="#f3f6f7">
-<title>Accessibilità | DG Solutions</title>
-<link rel="icon" type="image/svg+xml" href="dg-solutions-mark.svg">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<meta name="description" content="Dichiarazione di accessibilità del sito dell’Impresa Edile Morrione Michele.">
+<meta name="theme-color" content="#faf6f0">
+<title>Accessibilità | Impresa Edile Morrione Michele</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="sito.css">
+<script src="sito.js" defer></script>
 </head>
 <body>
-<header class="shell top">
-<a href="index.html" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
+<header class="top">
+<div class="contenitore">
+<a href="index.html" class="marchio" aria-label="Impresa Edile Morrione Michele, pagina iniziale"><img src="logo-intestazione.webp" width="640" height="269" alt="Morrione Michele"></a>
 <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
 <nav id="site-nav" aria-label="Navigazione principale">
-<a href="index.html#edilizia">Edilizia</a>
-<a href="index.html#digitale">Digitale</a>
-<a href="index.html#metodo">Come lavoro</a>
-<a href="index.html#percorso">Il mio percorso</a>
+<a href="lavorazioni.html">Lavorazioni</a>
+<a href="chi-siamo.html">Chi siamo</a>
 <a href="contatti.html">Contatti</a>
-<a class="nav-project" href="contatti.html#progetto">Parlami del tuo progetto</a>
+<a class="bottone" href="contatti.html#progetto">Chiedi un sopralluogo</a>
 </nav>
-<a class="button outline top-cta" href="contatti.html#progetto">Racconta la tua esigenza</a>
+</div>
 </header>
-<main class="shell legal-page">
+<main class="contenitore pagina-legale">
+<span class="occhiello">Note legali</span>
 <h1>Accessibilità</h1>
-<p class="aggiornato">Aggiornata al 30 novembre 2026.</p>
-<p>Voglio che il sito sia utilizzabile da tutti. Il sito è costruito con HTML semantico e punta alla conformità con le linee guida WCAG 2.1 livello AA, anche se come attività privata di piccole dimensioni non rientra tra i soggetti obbligati dalla legge 4/2004 (legge Stanca).</p>
+<p class="aggiornato">Aggiornata al 3 dicembre 2026.</p>
+<p>Vogliamo che il sito sia utilizzabile da tutti. Il sito è costruito con HTML semantico e punta alla conformità con le linee guida WCAG 2.1 livello AA, anche se come attività privata di piccole dimensioni non rientra tra i soggetti obbligati dalla legge 4/2004 (legge Stanca).</p>
+
 <h2>Cosa è stato fatto</h2>
 <ul>
-<li>Navigazione completa da tastiera, con indicatore di focus visibile e menu mobile chiudibile con Esc.</li>
-<li>Struttura a titoli, etichette collegate a tutti i campi dei moduli e messaggi di stato annunciati dai lettori di schermo.</li>
-<li>Animazioni disattivate per chi imposta la riduzione del movimento.</li>
+<li>Navigazione completa da tastiera, con indicatore di focus visibile e menu del telefono chiudibile con Esc.</li>
+<li>Struttura a titoli, etichette collegate a tutti i campi del questionario e messaggi di stato annunciati dai lettori di schermo.</li>
+<li>Animazioni e scorrimento morbido disattivati per chi imposta la riduzione del movimento.</li>
 <li>Layout adattabile da telefono a schermo largo, con testo ingrandibile.</li>
 <li>Immagini decorative con testo alternativo vuoto, così i lettori di schermo le saltano.</li>
 </ul>
+
 <h2>Limiti noti</h2>
-<p>Non è stata eseguita una verifica formale con utenti che usano tecnologie assistive. Il curriculum, ospitato su un sito esterno, non è coperto da questa dichiarazione.</p>
+<p>Non è stata eseguita una verifica formale con utenti che usano tecnologie assistive. Il sito di chi lo ha sviluppato, a cui porta il collegamento in fondo alla pagina, non è coperto da questa dichiarazione.</p>
+
 <h2>Segnalazioni</h2>
-<p>Se trovi una barriera o hai bisogno di un contenuto in un altro formato, scrivimi a <a href="mailto:geom.danilogalluzzo@gmail.com">geom.danilogalluzzo@gmail.com</a>. Rispondo entro 15 giorni lavorativi.</p>
+<p>Se trovi una barriera o hai bisogno di un contenuto in un altro formato, scrivici <span data-impresa-vuoto="email">ai recapiti indicati nella pagina <a href="contatti.html">Contatti</a></span><span data-voce hidden>, all’indirizzo <a data-impresa="email"></a></span>. Rispondiamo entro 15 giorni lavorativi.</p>
 </main>
-<footer class="shell">
-<a href="index.html" class="brand"><img class="logo" src="dg-solutions-logo.svg" width="2400" height="504" alt="DG Solutions"></a>
-<p class="legal">Danilo Galluzzo · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy e note legali</a> · <a href="accessibilita.html">Accessibilità</a></p>
+<footer class="piede">
+<div class="contenitore">
+<a href="index.html" class="marchio" aria-label="Impresa Edile Morrione Michele, pagina iniziale"><img src="logo-intestazione.webp" width="640" height="269" alt="Morrione Michele"></a>
+<ul>
+<li><a href="lavorazioni.html">Lavorazioni</a></li>
+<li><a href="chi-siamo.html">Chi siamo</a></li>
+<li><a href="contatti.html">Contatti</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="accessibilita.html">Accessibilità</a></li>
+</ul>
+<div class="piede-basso">
+<span>Impresa Edile Morrione Michele · Sciacca (AG)</span>
+<a class="sviluppato" href="https://dg-solutions.geom-danilogalluzzo.workers.dev/" target="_blank" rel="noopener"><img src="dg-marchio.svg" width="22" height="22" alt=""><span>Developed by <strong>DG Solutions</strong> ↗<span class="solo-lettori"> (si apre in una nuova scheda)</span></span></a>
+</div>
+</div>
 </footer>
 </body>
 </html>
