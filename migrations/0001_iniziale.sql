@@ -1,4 +1,4 @@
--- DG Solutions: richieste, registri della privacy, notifiche e sicurezza del pannello.
+-- Impresa Morrione Michele: richieste, registri della privacy, notifiche e sicurezza del pannello.
 -- Le date sono testo ISO in UTC (2026-11-30T17:51:00.000Z); "prossimo_contatto" e le scadenze sono AAAA-MM-GG.
 
 CREATE TABLE config (

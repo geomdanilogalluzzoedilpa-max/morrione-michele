@@ -183,7 +183,7 @@ try {
   assert.equal((await chiama('POST', '/api/richieste', { ...valida, email: 'backup@example.com' }, null)).stato, 200);
   assert.equal((await chiama('POST', '/api/violazioni', { scoperta: new Date().toISOString(), descrizione: 'Prova backup' })).stato, 200);
   const copia = (await chiama('GET', '/api/backup')).json;
-  assert.equal(copia.app, 'dg-solutions');
+  assert.equal(copia.app, 'morrione-michele');
   assert.equal(copia.tabelle.richieste.length, 1);
   assert.ok(copia.tabelle.violazioni.length >= 1);
   assert.ok(copia.config.trattamenti);

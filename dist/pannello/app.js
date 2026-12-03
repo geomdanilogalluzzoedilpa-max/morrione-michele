@@ -1,4 +1,4 @@
-// Pannello di DG Solutions: accesso, menu e passaggio da una pagina all'altra.
+// Pannello dell'impresa Morrione Michele: accesso, menu e passaggio da una pagina all'altra.
 import {api, avviso, chiave, ErroreChiave, h, riempi} from './ui.js';
 
 const SEZIONI = [
@@ -39,7 +39,7 @@ async function aggiornaContatori() {
     const r = await api('GET', 'riepilogo');
     contatori = {richieste: r.non_lette, violazioni: r.violazioni_aperte.length, diritti: r.interessati_aperti.length};
     const nuove = r.non_lette;
-    document.title = (nuove ? `(${nuove}) ` : '') + 'Pannello | DG Solutions';
+    document.title = (nuove ? `(${nuove}) ` : '') + 'Pannello | Morrione Michele';
     disegnaMenu();
   } catch (e) { if (e instanceof ErroreChiave) mostraAccesso('Sessione scaduta: entra di nuovo.'); }
 }

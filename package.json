@@ -1,7 +1,7 @@
 {
-  "name": "dg-solutions",
+  "name": "morrione-michele",
   "private": true,
-  "description": "Sito e pannello richieste di DG Solutions. Istruzioni: CONSEGNA.md",
+  "description": "Sito e pannello richieste dell'impresa Morrione Michele. Istruzioni: CONSEGNA.md",
   "scripts": {
     "installa": "node strumenti/installa.mjs",
     "prova": "node test/prova_convalida.mjs && node test/prova_api.mjs",

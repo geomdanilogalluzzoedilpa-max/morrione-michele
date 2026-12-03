@@ -1,4 +1,4 @@
-/* Server di DG Solutions (Cloudflare Worker, piano gratuito).
+/* Server dell'impresa Morrione Michele (Cloudflare Worker, piano gratuito).
 
    Serve il sito (cartella dist/), raccoglie le richieste del questionario e gestisce il pannello.
    Dati in D1 (database). Le notifiche usano il Web Push, senza servizi esterni.
@@ -97,7 +97,7 @@ async function instrada(richiesta, env, ctx, parti) {
     if (id === "iscrivi" && metodo === "POST") { await notifiche.iscrivi(richiesta, env); return json({ ok: true }); }
     if (id === "rimuovi" && metodo === "POST") { await notifiche.rimuovi(richiesta, env); return json({ ok: true }); }
     if (id === "prova" && metodo === "POST") {
-      await notifiche.avvisaTitolare(env, "sicurezza", { titolo: "DG Solutions", testo: "Le notifiche funzionano.", tag: "prova" });
+      await notifiche.avvisaTitolare(env, "sicurezza", { titolo: "Morrione Michele", testo: "Le notifiche funzionano.", tag: "prova" });
       return json({ ok: true });
     }
     if (id === "dispositivi" && leggi) return json(await notifiche.elencoDispositivi(db));

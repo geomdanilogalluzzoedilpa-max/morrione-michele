@@ -19,7 +19,7 @@ const ORDINE_CANCELLAZIONE = ["note", "storico", "richieste", "consensi", "viola
 const MAX_RIGHE = 200000;
 
 export async function esporta(db) {
-  const dati = { app: "dg-solutions", versione: VERSIONE, creato: ORA(), tabelle: {}, config: {} };
+  const dati = { app: "morrione-michele", versione: VERSIONE, creato: ORA(), tabelle: {}, config: {} };
   for (const [tabella, colonne] of Object.entries(TABELLE)) {
     dati.tabelle[tabella] = (await db.prepare(`SELECT ${colonne.join(", ")} FROM ${tabella}`).all()).results;
   }
@@ -31,7 +31,7 @@ export async function esporta(db) {
 
 // Controlla tutto PRIMA di toccare il database
 function convalida(dati) {
-  if (!dati || dati.app !== "dg-solutions" || dati.versione !== VERSIONE || typeof dati.tabelle !== "object" || !dati.tabelle) throw new Errore("il file non è una copia di sicurezza di DG Solutions", 400);
+  if (!dati || dati.app !== "morrione-michele" || dati.versione !== VERSIONE || typeof dati.tabelle !== "object" || !dati.tabelle) throw new Errore("il file non è una copia di sicurezza dell'impresa Morrione Michele", 400);
   let totale = 0;
   for (const [tabella, righe] of Object.entries(dati.tabelle)) {
     if (!TABELLE[tabella]) throw new Errore(`tabella sconosciuta: ${tabella}`, 400);

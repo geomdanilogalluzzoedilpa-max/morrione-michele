@@ -46,7 +46,7 @@ export async function mostra(vista) {
     const dati = await prova(() => api('GET', 'backup'));
     if (!dati) return;
     avviso('Cifro il file (qualche secondo)…');
-    scaricaFile(`dg-solutions-${oggi()}.dgbackup`, await cifra(JSON.stringify(dati), passwordBackup.value), 'application/octet-stream');
+    scaricaFile(`morrione-michele-${oggi()}.dgbackup`, await cifra(JSON.stringify(dati), passwordBackup.value), 'application/octet-stream');
     passwordBackup.value = passwordRipeti.value = '';
     avviso('Copia scaricata.');
   }

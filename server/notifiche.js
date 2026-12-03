@@ -6,7 +6,7 @@ const MAX_DISPOSITIVI = 8;
 
 async function sito(db) {
   const origine = await leggiConfig(db, "_origine", "");
-  return origine.startsWith("https://") ? origine : "mailto:geom.danilogalluzzo@gmail.com";
+  return origine.startsWith("https://") ? origine : "mailto:nessuno@morrione-michele.invalid";
 }
 
 // tipo: nuove | scadenze | sicurezza (ognuno si può spegnere nelle impostazioni)

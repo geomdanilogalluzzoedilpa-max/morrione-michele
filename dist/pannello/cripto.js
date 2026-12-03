@@ -19,8 +19,8 @@ export async function cifra(testo, password) {
 
 export async function decifra(busta, password) {
   let b;
-  try { b = JSON.parse(busta); } catch (e) { throw new Error('Il file non è una copia di sicurezza di DG Solutions.'); }
-  if (b.formato !== 'dgbackup-1' || !b.sale || !b.iv || !b.dati) throw new Error('Il file non è una copia di sicurezza di DG Solutions.');
+  try { b = JSON.parse(busta); } catch (e) { throw new Error('Il file non è una copia di sicurezza dell’impresa Morrione Michele.'); }
+  if (b.formato !== 'dgbackup-1' || !b.sale || !b.iv || !b.dati) throw new Error('Il file non è una copia di sicurezza dell’impresa Morrione Michele.');
   const iterazioni = Number(b.iterazioni);
   if (!Number.isInteger(iterazioni) || iterazioni < 100000 || iterazioni > 5000000) throw new Error('File non valido.');
   try {

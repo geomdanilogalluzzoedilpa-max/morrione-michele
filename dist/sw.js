@@ -5,7 +5,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', evento => {
   let d = {};
   try { d = evento.data.json(); } catch (e) { d = {testo: evento.data ? evento.data.text() : ''}; }
-  evento.waitUntil(self.registration.showNotification(d.titolo || 'DG Solutions', {
+  evento.waitUntil(self.registration.showNotification(d.titolo || 'Morrione Michele', {
     body: d.testo || '', icon: '/icone/icona-192.png', badge: '/icone/icona-192.png', tag: d.tag || undefined, renotify: Boolean(d.tag), lang: 'it',
     data: {url: d.url || '/pannello'}
   }));
