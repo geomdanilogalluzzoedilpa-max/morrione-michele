@@ -6,11 +6,11 @@ const STATI = {aperta: 'Aperta', evasa: 'Evasa', rifiutata: 'Rifiutata'};
 export async function mostra(vista, {aggiorna}) {
   const {interessati} = await api('GET', 'interessati');
   const ricarica = () => mostra(vista, {aggiorna}).then(aggiorna);
-  const email = h('input', {type: 'text', maxlength: 320, placeholder: 'email@esempio.it'});
+  const email = h('input', {type: 'text', maxlength: 320, placeholder: 'email o telefono'});
   const diritto = h('select', {}, Object.entries(DIRITTI).map(([k, v]) => h('option', {value: k}, v)));
   const ricevuta = h('input', {type: 'date', value: oggi(), max: oggi()});
   const descrizione = h('textarea', {rows: 2, maxlength: 1500, placeholder: 'Cosa ha chiesto (facoltativo)'});
-  const cerca = h('input', {type: 'email', placeholder: 'email della persona'});
+  const cerca = h('input', {type: 'text', placeholder: 'email o telefono della persona'});
   const esito = h('div');
   const giorniAl = s => Math.ceil((Date.parse(s + 'T23:59:59') - Date.now()) / 864e5);
 
@@ -32,7 +32,7 @@ export async function mostra(vista, {aggiorna}) {
               }}, 'Cancella tutti i dati')));
         }}, 'Cerca')), esito),
     scheda('Registra una richiesta ricevuta',
-      h('div', {class: 'griglia-campi'}, campo('Chi (email)', email), campo('Cosa chiede', diritto), campo('Ricevuta il', ricevuta)),
+      h('div', {class: 'griglia-campi'}, campo('Chi (email o telefono)', email), campo('Cosa chiede', diritto), campo('Ricevuta il', ricevuta)),
       campo('Note', descrizione),
       h('button', {class: 'button primary', onclick: async () => { if (await prova(() => api('POST', 'interessati', {email: email.value, diritto: diritto.value, ricevuta: ricevuta.value, descrizione: descrizione.value}), 'Registrata')) ricarica(); }}, 'Registra')),
     scheda('Registro', interessati.length ? h('div', {class: 'tabella-scorri'}, h('table', {},

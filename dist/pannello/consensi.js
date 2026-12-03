@@ -10,7 +10,7 @@ export async function mostra(vista) {
       consensi.map(c => [c.tempo, c.email, c.tipo === 'invio_richiesta' ? 'Invio richiesta' : c.tipo, c.esito, c.versione, c.impronta, c.testo])), 'text/csv;charset=utf-8')}, 'Scarica CSV'),
       h('button', {class: 'button outline', onclick: () => window.print()}, 'Stampa')),
     scheda('Consensi registrati', consensi.length ? h('div', {class: 'tabella-scorri'}, h('table', {},
-      h('thead', {}, h('tr', {}, ['Data e ora', 'Email', 'Esito', 'Versione'].map(t => h('th', {}, t)))),
+      h('thead', {}, h('tr', {}, ['Data e ora', 'Contatto', 'Esito', 'Versione'].map(t => h('th', {}, t)))),
       h('tbody', {}, consensi.map(c => h('tr', {}, h('td', {}, quando(c.tempo)), h('td', {}, c.email), h('td', {}, c.esito === 'accettato' ? 'Accettato' : c.esito), h('td', {}, c.versione)))))) : vuoto('Ancora nessun consenso: compaiono quando qualcuno invia una richiesta.')),
     scheda('Versioni dell’informativa',
       h('p', {class: 'piccolo'}, 'Quando modifichi il testo di privacy.html e ripubblichi il sito, registra qui la nuova versione: i consensi successivi riporteranno la nuova data.'),

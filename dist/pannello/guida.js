@@ -3,9 +3,10 @@ import {h, riempi} from './ui.js';
 const SEZIONI = [
   ['Come si usa ogni giorno', [
     ['Arriva una richiesta', 'Se hai attivato le notifiche, il telefono ti avvisa. Apri Richieste: le nuove hanno l’etichetta "nuova". Aprendo una richiesta la segni come letta e vedi le risposte, le note e lo storico.'],
-    ['Rispondere', 'Nella richiesta scegli un modello di risposta e premi "Rispondi via email": si apre il tuo programma di posta con il testo già scritto, che puoi cambiare. Lo stato passa a "Contattata".'],
+    ['Rispondere', 'Chi scrive lascia almeno un recapito: telefono o email. Nella richiesta trovi i pulsanti "Chiama", "Scrivi su WhatsApp" e "Rispondi via email" (compaiono solo se c’è il recapito). WhatsApp ed email partono con un testo già scritto, scelto dal modello, che puoi cambiare. Lo stato passa a "Contattata".'],
+    ['Contatti sul sito', 'In "Dati dell’impresa" scrivi email, PEC, telefono, WhatsApp e indirizzo. Compaiono nella pagina Contatti e nella privacy; se lasci un campo vuoto non viene mostrato. Il questionario funziona anche senza.'],
     ['Seguire il cliente', 'Cambia lo stato man mano: In valutazione, Contattata, Preventivo, Cliente, Chiusa o Persa. Fissa una data in "Da richiamare il": quel giorno la richiesta compare nella Home e riceverai una notifica. Le note sono solo tue.'],
-    ['Cercare ed esportare', 'In Richieste puoi cercare per email o testo e filtrare per stato. "Scarica CSV" crea un file per Excel con le richieste che vedi.'],
+    ['Cercare ed esportare', 'In Richieste puoi cercare per nome, telefono, email o testo e filtrare per stato. "Scarica CSV" crea un file per Excel con le richieste che vedi.'],
     ['Spam', 'In "Registro delle azioni" puoi bloccare un’email o un dominio: le richieste da lì sembrano accettate ma non ti arrivano.']]],
   ['Privacy e registri: cosa fa il sistema e cosa devi fare tu', [
     ['Registro dei consensi', 'Si compila da solo: ogni richiesta registra chi, quando, quale versione dell’informativa e l’impronta del testo accettato. Non devi fare nulla, solo scaricarlo se serve. Si conserva 5 anni.'],

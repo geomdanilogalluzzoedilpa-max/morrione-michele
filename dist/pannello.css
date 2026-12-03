@@ -73,7 +73,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align
 td { overflow-wrap: anywhere }
 tr.non-letta td { font-weight: 800 }
 .nuova-etichetta { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #b3261e; color: var(--white); font-size: .72rem }
-.stato { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: #e5eef2; color: var(--accent); white-space: nowrap }
+.stato { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: #f1e7da; color: var(--accent); white-space: nowrap }
 .s-nuova { background: var(--accent); color: var(--white) } .s-cliente { background: #d9efdd; color: #1b5e2e } .s-persa, .s-chiusa { background: #eee; color: #555 }
 .allarme { color: #b3261e !important; font-weight: 800 } .attenzione { color: #9a5b00 !important; font-weight: 800 }
 .s-grande { font-size: 1.3rem; font-weight: 800 }
@@ -93,3 +93,4 @@ details { border-top: 1px solid var(--line) } details summary { min-height: 44px
   .barra, .menu, #avvisi, .azioni, .filtri, button, .no-stampa { display: none !important }
   .app { display: block } .scheda { border: 0; break-inside: avoid }
 }
+.tabella-scorri th, .tabella-scorri td { white-space: nowrap }

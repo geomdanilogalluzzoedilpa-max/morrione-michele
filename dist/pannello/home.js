@@ -1,4 +1,4 @@
-import {api, etichettaStato, giorno, h, quando, riempi, scheda, vuoto} from './ui.js';
+import {chi, api, etichettaStato, giorno, h, quando, riempi, scheda, vuoto} from './ui.js';
 
 const riempita = frazione => { const e = h('span'); e.style.width = Math.round(frazione * 100) + '%'; return e; };
 const barre = (righe, formato = v => v) => {
@@ -18,8 +18,8 @@ export async function mostra(vista) {
   r.interessati_aperti.forEach(i => attenzioni.push(h('li', {}, h('a', {href: '#/diritti'}, 'Richiesta privacy'), ` (${i.diritto.replace('_', ' ')}) di ${i.email}: rispondi entro il ${giorno(i.scadenza)}.`)));
   if (r.totale && (r.giorni_dal_backup === null || r.giorni_dal_backup > 30)) attenzioni.push(h('li', {}, h('a', {href: '#/impostazioni'}, 'Copia di sicurezza'), r.giorni_dal_backup === null ? ': non ne hai ancora fatta una.' : `: l\u2019ultima è di ${r.giorni_dal_backup} giorni fa.`));
   if (r.giorni_dal_registro !== null && r.giorni_dal_registro > 365) attenzioni.push(h('li', {}, h('a', {href: '#/trattamenti'}, 'Registro dei trattamenti'), ': è passato più di un anno dall\u2019ultimo aggiornamento, rileggilo.'));
-  r.richiami.forEach(x => attenzioni.push(h('li', {}, h('a', {href: '#/richieste/' + x.id}, 'Da richiamare'), ` ${x.email} (${giorno(x.prossimo_contatto)}).`)));
-  r.ferme.forEach(x => attenzioni.push(h('li', {}, h('a', {href: '#/richieste/' + x.id}, 'Senza risposta'), ` ${x.email}, ricevuta il ${giorno(x.ricevuta)}.`)));
+  r.richiami.forEach(x => attenzioni.push(h('li', {}, h('a', {href: '#/richieste/' + x.id}, 'Da richiamare'), ` ${chi(x)} (${giorno(x.prossimo_contatto)}).`)));
+  r.ferme.forEach(x => attenzioni.push(h('li', {}, h('a', {href: '#/richieste/' + x.id}, 'Senza risposta'), ` ${chi(x)}, ricevuta il ${giorno(x.ricevuta)}.`)));
   riempi(vista,
     h('h1', {}, 'Home'),
     h('div', {class: 'numeri'},

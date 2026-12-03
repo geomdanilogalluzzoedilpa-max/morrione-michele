@@ -45,8 +45,9 @@ window.datiImpresa = fetch('/api/contatti').then(r => r.ok ? r.json() : {}).catc
     if (tipo === 'whatsapp') el.href = 'https://wa.me/' + valore + '?text=' + encodeURIComponent('Buongiorno, vorrei informazioni su un lavoro.');
     if (!el.dataset.testoFisso) el.textContent = tipo === 'whatsapp' ? '+' + valore : valore;
     el.hidden = false;
+    el.closest('[data-voce]')?.removeAttribute('hidden');
   });
   document.querySelectorAll('[data-impresa-vuoto]').forEach(el => { el.hidden = Boolean(dati[el.dataset.impresaVuoto]); });
-  document.querySelectorAll('[data-impresa-gruppo]').forEach(g => { g.hidden = !g.querySelector('[data-impresa]:not([hidden])'); });
+  document.querySelectorAll('[data-impresa-gruppo]').forEach(g => { g.hidden = !g.querySelector('[data-voce]:not([hidden])'); });
   return dati;
 });

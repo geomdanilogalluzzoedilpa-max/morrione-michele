@@ -42,6 +42,8 @@ nav a:not(.bottone):hover, nav a[aria-current="page"] { border-bottom-color: var
 /* Pulsanti e link */
 .bottone { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 11px 28px; border: 2px solid var(--mattone-scuro); border-radius: 12px; background: var(--mattone-scuro); color: var(--bianco); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s }
 .bottone:hover { background: #8f3a1c; border-color: #8f3a1c }
+.bottone.chiaro { background: transparent; color: var(--inchiostro); border-color: var(--inchiostro) }
+.bottone.chiaro:hover { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--bianco) }
 nav .bottone { min-height: 44px; padding: 8px 20px; font-size: .95rem; color: var(--bianco) }
 .link { display: inline-block; padding: 6px 0; color: var(--inchiostro); font-weight: 700; border-bottom: 2px solid var(--mattone) }
 .link:hover { color: var(--mattone-scuro) }
@@ -151,4 +153,48 @@ nav .bottone { min-height: 44px; padding: 8px 20px; font-size: .95rem; color: va
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   .bottone { transition: none }
+}
+
+/* Contatti e questionario */
+.recapiti { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 32px 0 0; padding: 0; list-style: none }
+.recapiti li { display: grid; gap: 2px }
+.recapiti span:first-child { color: var(--mattone-scuro); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase }
+.recapiti a { color: var(--inchiostro); font-size: 1.2rem; font-weight: 700; border-bottom: 2px solid var(--mattone); justify-self: start }
+.recapiti a:hover { color: var(--mattone-scuro) }
+.modulo-sezione { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) }
+.avanzamento { margin-bottom: 26px }
+.avanzamento p { margin-bottom: 10px; color: var(--inchiostro); font-weight: 700 }
+.barra-passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+.barra-passi span { height: 4px; border-radius: 2px; background: var(--linea) }
+.barra-passi span.attivo { background: var(--mattone) }
+.passo { display: grid; gap: 26px }
+fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0 }
+legend { padding: 0; margin-bottom: 12px; color: var(--inchiostro); font-size: 1.12rem; font-weight: 700 }
+.facoltativo { color: var(--testo); font-weight: 500; font-size: .92rem }
+.scelte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.scelta { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1.5px solid var(--linea); border-radius: 12px; background: var(--bianco); color: var(--inchiostro); font-weight: 500; line-height: 1.35; cursor: pointer; transition: border-color .15s, background .15s }
+.scelta:hover { border-color: var(--mattone) }
+.scelta input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--mattone-scuro) }
+.scelta:has(input:checked) { border-color: var(--mattone-scuro); background: #fbeee7 }
+.consenso { align-items: flex-start; font-size: .95rem }
+.consenso a { text-decoration: underline; text-underline-offset: 3px }
+.campo { display: grid; gap: 8px }
+.campo label { color: var(--inchiostro); font-weight: 700 }
+.campo input, .campo textarea { width: 100%; min-width: 0; padding: 13px 16px; border: 1.5px solid var(--linea); border-radius: 12px; background: var(--bianco); color: var(--inchiostro); font: inherit }
+.campo textarea { resize: vertical; line-height: 1.55 }
+.campo input:focus, .campo textarea:focus { border-color: var(--mattone-scuro); outline: none; box-shadow: 0 0 0 3px #f3d4c6 }
+.campi-doppi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.nota { color: var(--inchiostro) }
+.passo-azioni { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between }
+.passo-azioni .bottone:only-child { margin-left: auto }
+.stato-modulo { min-height: 1.7em; margin-top: 18px; color: var(--mattone-scuro); font-weight: 700 }
+.alternative { padding-top: 6px; border-top: 1px solid var(--linea) }
+.alternative p { margin-top: 12px }
+.alternative .link { margin-right: 22px }
+.grazie { padding: 32px 0; display: grid; gap: 14px; outline: none }
+.trappola { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+@media (max-width: 900px) {
+  .modulo-sezione { grid-template-columns: 1fr }
+  .scelte, .campi-doppi { grid-template-columns: 1fr }
+  .passo-azioni .bottone { flex: 1 1 auto }
 }

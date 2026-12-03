@@ -95,3 +95,8 @@ export const etichettaStato = stato => h('span', {class: 'stato s-' + stato}, NO
 
 export function scheda(titolo, ...contenuto) { return h('section', {class: 'scheda'}, titolo ? h('h2', {}, titolo) : null, ...contenuto); }
 export const vuoto = testo => h('p', {class: 'vuoto'}, testo);
+
+// Nome della persona che ha scritto (nome e cognome, altrimenti il recapito)
+export const chi = r => [r.nome, r.cognome].filter(Boolean).join(' ') || r.email || r.telefono || 'Senza nome';
+// Numero per WhatsApp: solo cifre, con il prefisso 39 per i cellulari italiani
+export const numeroWhatsapp = t => { let n = String(t || '').replace(/[^\d+]/g, '').replace(/^\+/, '').replace(/^00/, ''); if (/^3\d{8,9}$/.test(n)) n = '39' + n; return n; };
